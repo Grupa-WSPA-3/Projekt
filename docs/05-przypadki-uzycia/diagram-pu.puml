@@ -1,16 +1,24 @@
 @startuml
 left to right direction
-skinparam packageStyle rectangle
+skinparam backgroundColor #FFFFFF
 skinparam shadowing false
-skinparam usecase {
-  BackgroundColor #F7F9FC
-  BorderColor #34495E
-  ArrowColor #566573
-}
+skinparam packageStyle rectangle
+skinparam linetype ortho
+skinparam nodesep 42
+skinparam ranksep 48
+skinparam defaultFontName Arial
+skinparam defaultFontSize 16
 skinparam actor {
-  BorderColor #34495E
-  FontColor #243447
+  BorderColor #334155
+  FontColor #0F172A
 }
+skinparam usecase {
+  BackgroundColor #F8FAFC
+  BorderColor #64748B
+  FontColor #0F172A
+}
+skinparam ArrowColor #64748B
+skinparam ArrowThickness 1.4
 
 actor "Student" as Student
 actor "Wykładowca" as Lecturer
@@ -18,29 +26,35 @@ actor "Administrator" as Admin
 
 rectangle "SKW — System obsługi konsultacji wykładowców" {
   usecase "UC-01\nZaloguj się" as UC01
-  usecase "UC-02\nPrzeglądaj i wyszukaj konsultacje" as UC02
-  usecase "UC-03\nZapisz się na konsultację" as UC03
+  usecase "UC-02\nPrzeglądaj i wyszukaj\nkonsultacje" as UC02
+  usecase "UC-03\nZapisz się na\nkonsultację" as UC03
   usecase "UC-04\nAnuluj własny zapis" as UC04
-  usecase "UC-05\nZarządzaj własnymi terminami" as UC05
+  usecase "UC-05\nZarządzaj własnymi\nterminami" as UC05
   usecase "UC-06\nWyświetl listę zapisów" as UC06
-  usecase "UC-07\nZarządzaj kontami i rolami" as UC07
+  usecase "UC-07\nZarządzaj kontami\ni rolami" as UC07
+
+  UC02 -[hidden]down- UC03
+  UC03 -[hidden]down- UC04
+  UC05 -[hidden]down- UC06
+  UC06 -[hidden]down- UC07
+  UC02 -[hidden]right- UC05
+  UC03 -[hidden]right- UC06
+  UC04 -[hidden]right- UC07
 }
 
 Student -- UC01
 Student -- UC02
 Student -- UC03
 Student -- UC04
-
 Lecturer -- UC01
 Lecturer -- UC05
 Lecturer -- UC06
-
 Admin -- UC01
 Admin -- UC07
 
 note bottom of UC07
   UC-01 jest osobnym przypadkiem użycia.
-  Pozostałe chronione PU zakładają aktywną sesję;
-  nie modelujemy logowania jako <<include>>.
+  Chronione PU wymagają aktywnej sesji.
+  Logowanie nie jest modelowane jako <<include>>.
 end note
 @enduml
