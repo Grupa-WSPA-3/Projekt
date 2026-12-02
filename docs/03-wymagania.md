@@ -90,58 +90,67 @@ Wartości są mierzalnymi kryteriami projektowymi dla prototypu / przyszłej imp
 
 ## 6. Historyjki użytkownika i kryteria akceptacji
 
+### Dane testowe do kryteriów GWT
+
+Poniższe wartości są **przykładowymi danymi testowymi**, a nie informacjami o rzeczywistej organizacji konsultacji ani ustaleniami klienta. Dla porównywalności scenariuszy należy przyjąć zegar testowy **02.12.2026, 09:00, Europe/Warsaw**. Przykładowe identyfikatory kont, wykładowców i terminów służą wyłącznie do testów.
+
 ### US-01 — Logowanie i dostęp zgodny z rolą
 **Jako** użytkownik z aktywnym kontem **chcę** zalogować się i korzystać z funkcji swojej roli, **aby** moje działania i dane były chronione.  
 **Wymagania:** FR-01, FR-02 · **Priorytet:** Must
 
-- **Given** użytkownik ma aktywne konto i poprawne dane, **When** wysyła formularz logowania, **Then** system otwiera sesję i udostępnia funkcje zgodne z rolą.
-- **Given** student jest zalogowany, **When** próbuje wykonać operację wykładowcy, **Then** system odmawia i nie zmienia danych.
+- **Given** konto `STU-001` ma status Aktywne i rolę Student, a dane logowania są poprawne, **When** użytkownik wysyła formularz logowania, **Then** system otwiera sesję dla `STU-001` i udostępnia wyłącznie funkcje roli Student.
+- **Given** `STU-001` jest zalogowany jako Student, **When** próbuje utworzyć termin konsultacji jako Wykładowca, **Then** system odmawia operacji i nie tworzy ani nie zmienia żadnego terminu.
+- **Given** konto `STU-002` ma status Dezaktywne, **When** użytkownik podaje nawet poprawne dane logowania, **Then** system nie otwiera sesji.
 
 ### US-02 — Przeglądanie i wyszukiwanie konsultacji
 **Jako** student **chcę** zobaczyć przyszłe terminy z wolnymi miejscami i zawęzić listę, **aby** wybrać odpowiednią konsultację.  
 **Wymagania:** FR-03, FR-04, FR-05, FR-06 · **Priorytet:** Must (FR-03), Should (FR-04…06)
 
-- **Given** istnieją przyszłe aktywne terminy, **When** student otwiera listę, **Then** system pokazuje wyłącznie terminy dostępne do zapisu.
-- **Given** student wybiera wykładowcę i zakres dat, **When** stosuje filtry, **Then** system pokazuje wyniki zgodne z oboma kryteriami.
-- **Given** student otwiera szczegóły terminu, **When** wyświetla się karta konsultacji, **Then** widzi dane konieczne do podjęcia decyzji i liczbę wolnych miejsc.
+- **Given** istnieją terminy: `TERM-01` — 10.12.2026, 12:00–12:20, Aktywny, limit 1, aktywnych zapisów 0; `TERM-02` — 11.12.2026, 13:00–13:20, Aktywny, limit 1, aktywnych zapisów 1; `TERM-03` — 01.12.2026, 11:00–11:20, Aktywny; `TERM-04` — 12.12.2026, 15:00–15:20, Anulowany, **When** student otwiera listę 02.12.2026, **Then** system pokazuje jako dostępny tylko `TERM-01`.
+- **Given** `TERM-01` należy do wykładowcy `WYK-001`, a inne terminy należą do `WYK-002`, **When** student filtruje terminy wykładowcy `WYK-001` w zakresie 10.12.2026–10.12.2026, **Then** wynik zawiera wyłącznie pasujące terminy tego wykładowcy z wybranego dnia.
+- **Given** student otwiera szczegóły `TERM-01`, **When** system prezentuje dane terminu, **Then** student widzi wykładowcę, datę, przedział 12:00–12:20, status Aktywny i 1 wolne miejsce.
 
 ### US-03 — Zapis na konsultację
 **Jako** student **chcę** zarezerwować wolne miejsce, **aby** mieć potwierdzony termin rozmowy z wykładowcą.  
 **Wymagania:** FR-07, FR-08, FR-09, FR-17, FR-18 · **Priorytet:** Must (FR-07/08/09/17), Should (FR-18)
 
-- **Given** termin jest aktywny, przyszły, ma wolne miejsce, a student nie ma na nim aktywnego zapisu, **When** zatwierdza zapis, **Then** system tworzy dokładnie jeden aktywny zapis i pokazuje potwierdzenie.
-- **Given** pozostało jedno miejsce, **When** dwóch studentów próbuje zapisać się równocześnie, **Then** aktywny jest najwyżej jeden nowy zapis.
-- **Given** student ma już aktywny zapis na termin, **When** ponawia próbę, **Then** system nie tworzy duplikatu.
-- **Given** termin jest przeszły, anulowany lub pełny, **When** student próbuje się zapisać, **Then** system odrzuca operację i podaje przyczynę.
+- **Given** `TERM-05` rozpoczyna się 10.12.2026 o 12:00, ma status Aktywny, limit 1 i 0 aktywnych zapisów, a `STU-001` nie ma na nim zapisu, **When** `STU-001` zatwierdza zapis, **Then** system tworzy dokładnie 1 aktywny zapis, liczba wolnych miejsc wynosi 0, a student otrzymuje potwierdzenie.
+- **Given** `TERM-06` ma limit 1 i 0 aktywnych zapisów, a `STU-001` i `STU-002` rozpoczynają próbę zapisu równocześnie, **When** obie próby docierają do zatwierdzenia, **Then** dokładnie jedna kończy się powodzeniem, druga otrzymuje informację o braku miejsca, a liczba aktywnych zapisów nie przekracza 1.
+- **Given** `STU-001` ma już 1 aktywny zapis na `TERM-05`, **When** ponawia zapis na ten sam termin, **Then** system odrzuca próbę i nadal istnieje tylko 1 aktywny zapis tego studenta na `TERM-05`.
+- **Given** `TERM-07` ma limit 1 i 1 aktywny zapis albo ma status Anulowany, **When** `STU-002` próbuje zapisać się na ten termin, **Then** system nie tworzy zapisu i pokazuje przyczynę odmowy.
+- **Given** zapis na `TERM-05` nie został utworzony, **When** operacja kończy się odmową, **Then** system nie wyświetla komunikatu potwierdzającego zapis i nie zmniejsza liczby wolnych miejsc.
 
 ### US-04 — Anulowanie własnego zapisu
 **Jako** student **chcę** anulować własny zapis, **aby** zwolnić miejsce, gdy nie mogę przyjść.  
 **Wymagania:** FR-10, FR-16 · **Priorytet:** Must (FR-10), Should (FR-16)
 
-- **Given** student ma aktywny własny zapis, **When** potwierdza anulowanie, **Then** status zmienia się na Anulowany, a miejsce przestaje być zajęte.
-- **Given** zapis należy do innej osoby albo jest już anulowany, **When** student próbuje go anulować, **Then** system odmawia bez zmiany danych.
+- **Given** `STU-001` ma aktywny zapis na `TERM-05`, a termin ma limit 1 i 1 aktywny zapis, **When** `STU-001` potwierdza anulowanie, **Then** status jego zapisu zmienia się na Anulowany, a liczba wolnych miejsc wzrasta z 0 do 1.
+- **Given** zapis na `TERM-05` należy do `STU-001`, **When** `STU-002` próbuje anulować ten zapis, **Then** system odmawia, status zapisu pozostaje bez zmian, a dane właściciela nie zostają ujawnione.
+- **Given** zapis `STU-001` na `TERM-05` ma już status Anulowany, **When** student ponawia anulowanie, **Then** system nie wykonuje ponownej zmiany i pokazuje aktualny status.
 
 ### US-05 — Zarządzanie terminami przez wykładowcę
 **Jako** wykładowca **chcę** tworzyć, edytować i anulować własne terminy, **aby** utrzymywać aktualną ofertę konsultacji.  
 **Wymagania:** FR-11, FR-12, FR-14, FR-16 · **Priorytet:** Must (FR-11/14), Should (FR-12/16)
 
-- **Given** wykładowca wprowadza przyszły termin z poprawnym zakresem czasu, **When** zapisuje termin, **Then** termin zostaje utworzony.
-- **Given** termin ma aktywne zapisy, **When** wykładowca próbuje zmienić datę lub godzinę, **Then** system blokuje edycję zgodnie z BR-05.
-- **Given** termin należy do wykładowcy, **When** wykładowca potwierdza jego anulowanie, **Then** termin przestaje być dostępny, a jego zapisani studenci widzą właściwy status.
+- **Given** `WYK-001` jest zalogowany i wprowadza termin 10.12.2026, 12:00–12:30, **When** zapisuje termin, **Then** system tworzy jeden aktywny termin, ponieważ początek jest przyszły, a koniec późniejszy od początku (BR-01).
+- **Given** `WYK-001` wprowadza termin rozpoczynający się 01.12.2026 albo przedział 12:30–12:00, **When** próbuje go zapisać przy zegarze testowym 02.12.2026, **Then** system odrzuca dane i nie tworzy terminu (BR-01).
+- **Given** `TERM-08` należy do `WYK-001` i ma 2 aktywne zapisy studentów, **When** `WYK-001` potwierdza anulowanie terminu, **Then** termin przestaje być dostępny, a oba powiązane aktywne zapisy otrzymują jednoznaczny status wskazujący odwołanie terminu (FR-14, BR-06).
+- **Given** `TERM-08` należy do `WYK-001`, **When** `WYK-002` próbuje zmienić lub anulować ten termin, **Then** system odmawia operacji i nie zmienia danych (BR-04).
+- **Given** `TERM-08` ma aktywny zapis, **When** `WYK-001` próbuje zmienić datę lub godzinę, **Then** system blokuje edycję zgodnie z BR-05.
 
 ### US-06 — Lista zapisów dla wykładowcy
 **Jako** wykładowca **chcę** zobaczyć listę studentów zapisanych na mój termin, **aby** przygotować się do konsultacji.  
 **Wymagania:** FR-13 · **Priorytet:** Should
 
-- **Given** wykładowca jest właścicielem terminu, **When** otwiera listę zapisów, **Then** widzi zapisy wyłącznie do własnej konsultacji.
-- **Given** wykładowca próbuje otworzyć listę innego wykładowcy, **When** system sprawdza właściciela terminu, **Then** odmawia dostępu i nie ujawnia danych studentów.
+- **Given** wykładowca `WYK-001` jest właścicielem `TERM-08`, **When** otwiera listę zapisów, **Then** widzi wyłącznie zapisy do własnego terminu.
+- **Given** `TERM-08` należy do `WYK-001`, **When** `WYK-002` próbuje otworzyć listę zapisów, **Then** system odmawia dostępu i nie ujawnia danych studentów.
 
 ### US-07 — Zarządzanie kontami i rolami przez administratora
 **Jako** administrator **chcę** aktywować i dezaktywować konta oraz przypisywać role, **aby** dostęp do systemu miały wyłącznie uprawnione osoby.  
 **Wymagania:** FR-15 · **Priorytet:** Should
 
-- **Given** administrator jest zalogowany, **When** dezaktywuje konto użytkownika, **Then** konto traci możliwość rozpoczęcia nowej sesji.
-- **Given** użytkownik nie ma roli administratora, **When** próbuje zmienić status konta lub rolę, **Then** system odmawia i nie zapisuje zmiany.
+- **Given** konto `STU-002` ma status Aktywne, **When** Administrator dezaktywuje konto, **Then** konto otrzymuje status Dezaktywne i nie może rozpocząć nowej sesji.
+- **Given** `STU-001` ma rolę Student, **When** użytkownik bez roli Administrator próbuje zmienić mu rolę, **Then** system odmawia i nie zapisuje zmiany.
 
 ## 7. Pytania otwarte
 
