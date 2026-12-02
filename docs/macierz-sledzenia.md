@@ -33,7 +33,7 @@ Kody potrzeb N-xx, FR-xx, NFR-xx, BR-xx, US-xx, P-xx oraz UC-xx są spójne z do
 ## 2. Śledzenie wymagań niefunkcjonalnych
 
 | ID | Kategoria ISO/IEC 25010:2023 | Powiązane potrzeby / wymagania | Proces / miejsce weryfikacji |
-|---|---|---|---|---|---|
+|---|---|---|---|
 | NFR-01 | Przydatność funkcjonalna (*functional suitability*) | wszystkie historyjki Must | odbiór kryteriów US-01…US-05 i powiązanych FR |
 | NFR-02 | Efektywność działania (*performance efficiency*) | N-01, N-02; FR-03…FR-06 | P-01.1–P-01.3; test obciążeniowy |
 | NFR-03 | Kompatybilność (*compatibility*) | N-01, N-04 | przeglądanie / zapis w obsługiwanych przeglądarkach; P-01 |
@@ -48,7 +48,7 @@ Charakterystyka Safety została omówiona w wymaganiach i uznana za nieadekwatn�
 ## 3. Śledzenie reguł biznesowych
 
 | Reguła | Proces / krok | Wymagania |
-|---|---|---|---|---|---|
+|---|---|---|---|
 | BR-01 — poprawny zakres dat i termin w przyszłości | P-02.5; P-01.6 | FR-11, FR-12, FR-18 |
 | BR-02 — limit aktywnych zapisów | P-01.3, P-01.8, P-01.9 | FR-03, FR-07, FR-08, FR-18 |
 | BR-03 — brak duplikatu aktywnego zapisu | P-01.7 | FR-09 |
