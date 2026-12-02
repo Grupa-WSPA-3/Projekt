@@ -56,6 +56,10 @@ Dokumentacja opisuje zakres, wymagania, procesy biznesowe, model architektury og
 - [Szablon pytania do klienta](../.github/ISSUE_TEMPLATE/pytanie-do-klienta.md)
 - [Szablon Pull Request](../.github/pull_request_template.md)
 
+## Workflow Git
+
+- [workflow-git.md](workflow-git.md) — gałęzie robocze, Pull Requests, recenzja, ochrona main, tagi i Releases.
+
 ## Konwencje
 
 1. Potrzeby mają identyfikatory N-xx, wymagania FR-xx, NFR-xx, reguły BR-xx, historyjki US-xx, procesy P-xx, kroki P-xx.n, ryzyka R-xx, decyzje ADR-xxx.
