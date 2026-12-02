@@ -46,6 +46,7 @@ Status „Done” stosować dopiero po spełnieniu kryteriów akceptacji i przeg
 | [#31](https://github.com/Grupa-WSPA-3/Projekt/issues/31) | C4 L1/L2, wpływ NFR, ADR-002/003 | architektura ogólna |
 | [#32](https://github.com/Grupa-WSPA-3/Projekt/issues/32) | konfiguracja GitHub Projects M1–M3 i zależności | organizacja backlogu |
 | [#33](https://github.com/Grupa-WSPA-3/Projekt/issues/33) | mapowanie aktorów → US → kandydaci UC | bazuje na US-01…US-07 |
+| [#38](https://github.com/Grupa-WSPA-3/Projekt/issues/38) | diagram PU, 5 scenariuszy szczegółowych i kolumna PU w macierzy | wykorzystuje C4 L1, FR/BR oraz P-01…P-03 |
 | [#34](https://github.com/Grupa-WSPA-3/Projekt/issues/34) | użycie szablonów Issues i Pull Requests | wymaga rzeczywistego PR utworzonego z szablonu |
 
 ## M2 — Projekt techniczny
