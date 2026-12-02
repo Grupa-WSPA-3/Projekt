@@ -1,0 +1,108 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1660" height="1060" viewBox="0 0 1660 1060" role="img" aria-labelledby="title desc">
+<title id="title">Diagram przypadków użycia SKW</title>
+<desc id="desc">Trzej aktorzy Student, Wykładowca i Administrator współdziałają z siedmioma przypadkami użycia wewnątrz granicy systemu SKW.</desc>
+<defs>
+  <style>
+    .boundary{fill:#fff;stroke:#334155;stroke-width:2.5}
+    .assoc{fill:none;stroke:#64748b;stroke-width:2.1}
+    .actor{fill:none;stroke:#1e293b;stroke-width:3.2;stroke-linecap:round;stroke-linejoin:round}
+    .ellipse{fill:#f7f9fc;stroke:#34495e;stroke-width:2.4}
+    .id{font-family:Arial,sans-serif;font-size:16px;font-weight:700;fill:#64748b;text-anchor:middle}
+    .label{font-family:Arial,sans-serif;font-size:22px;font-weight:600;fill:#172554;text-anchor:middle}
+    .actorlabel{font-family:Arial,sans-serif;font-size:20px;font-weight:600;fill:#0f172a;text-anchor:middle}
+    .sub{font-family:Arial,sans-serif;font-size:15px;fill:#475569;text-anchor:middle}
+    .note{font-family:Arial,sans-serif;font-size:16px;fill:#475569;text-anchor:middle}
+    .boundarytitle{font-family:Arial,sans-serif;font-size:23px;font-weight:700;fill:#0f172a;text-anchor:middle}
+    .pagetitle{font-family:Arial,sans-serif;font-size:28px;font-weight:700;fill:#0f172a;text-anchor:middle}
+  </style>
+</defs>
+<rect width="1660" height="1060" fill="#ffffff"/>
+<text class="pagetitle" x="830" y="42">Diagram przypadków użycia — SKW</text>
+
+<!-- System boundary -->
+<rect class="boundary" x="380" y="85" width="1040" height="900" rx="8"/>
+<rect x="500" y="67" width="800" height="40" fill="#ffffff"/>
+<text class="boundarytitle" x="900" y="95">SKW — System obsługi konsultacji wykładowców</text>
+
+<!-- Associations: Student -->
+<path class="assoc" d="M185 520 L300 520 L300 190 L740 190"/>
+<path class="assoc" d="M185 535 L460 390"/>
+<path class="assoc" d="M185 555 L455 570"/>
+<path class="assoc" d="M185 575 L460 750"/>
+
+<!-- Associations: Lecturer -->
+<path class="assoc" d="M1475 468 L1490 468 L1490 190 L1060 190"/>
+<path class="assoc" d="M1475 485 L1355 370"/>
+<path class="assoc" d="M1475 505 L1355 570"/>
+
+<!-- Associations: Administrator -->
+<path class="assoc" d="M1475 815 L1510 815 L1510 190 L1060 190"/>
+<path class="assoc" d="M1475 840 L1355 770"/>
+
+<!-- Use cases -->
+<g>
+  <ellipse class="ellipse" cx="900" cy="190" rx="160" ry="55"/>
+  <text class="id" x="900" y="177">UC-01</text>
+  <text class="label" x="900" y="207">Zaloguj się</text>
+</g>
+<g>
+  <ellipse class="ellipse" cx="650" cy="390" rx="190" ry="58"/>
+  <text class="id" x="650" y="375">UC-02</text>
+  <text class="label" x="650" y="406">Przeglądaj i wyszukaj</text>
+  <text class="label" x="650" y="432">konsultacje</text>
+</g>
+<g>
+  <ellipse class="ellipse" cx="650" cy="570" rx="190" ry="58"/>
+  <text class="id" x="650" y="555">UC-03</text>
+  <text class="label" x="650" y="585">Zapisz się na konsultację</text>
+</g>
+<g>
+  <ellipse class="ellipse" cx="650" cy="750" rx="190" ry="58"/>
+  <text class="id" x="650" y="735">UC-04</text>
+  <text class="label" x="650" y="765">Anuluj własny zapis</text>
+</g>
+<g>
+  <ellipse class="ellipse" cx="1170" cy="370" rx="185" ry="58"/>
+  <text class="id" x="1170" y="355">UC-05</text>
+  <text class="label" x="1170" y="385">Zarządzaj własnymi</text>
+  <text class="label" x="1170" y="411">terminami</text>
+</g>
+<g>
+  <ellipse class="ellipse" cx="1170" cy="570" rx="185" ry="58"/>
+  <text class="id" x="1170" y="555">UC-06</text>
+  <text class="label" x="1170" y="585">Wyświetl listę zapisów</text>
+</g>
+<g>
+  <ellipse class="ellipse" cx="1170" cy="770" rx="185" ry="58"/>
+  <text class="id" x="1170" y="755">UC-07</text>
+  <text class="label" x="1170" y="785">Zarządzaj kontami</text>
+  <text class="label" x="1170" y="811">i rolami</text>
+</g>
+
+<!-- Actor: Student -->
+<g class="actor">
+  <circle cx="145" cy="470" r="17"/>
+  <path d="M145 487 L145 535 M112 505 L178 505 M145 535 L115 575 M145 535 L175 575"/>
+</g>
+<text class="actorlabel" x="145" y="610">Student</text>
+<text class="sub" x="145" y="632">aktor</text>
+
+<!-- Actor: Lecturer -->
+<g class="actor">
+  <circle cx="1540" cy="430" r="17"/>
+  <path d="M1540 447 L1540 495 M1507 465 L1573 465 M1540 495 L1510 535 M1540 495 L1570 535"/>
+</g>
+<text class="actorlabel" x="1540" y="570">Wykładowca</text>
+<text class="sub" x="1540" y="592">aktor</text>
+
+<!-- Actor: Administrator -->
+<g class="actor">
+  <circle cx="1540" cy="790" r="17"/>
+  <path d="M1540 807 L1540 855 M1507 825 L1573 825 M1540 855 L1510 895 M1540 855 L1570 895"/>
+</g>
+<text class="actorlabel" x="1540" y="930">Administrator</text>
+<text class="sub" x="1540" y="952">aktor</text>
+
+<text class="note" x="900" y="944">UC-01 jest osobnym przypadkiem użycia; pozostałe chronione PU zakładają aktywną sesję.</text>
+</svg>
