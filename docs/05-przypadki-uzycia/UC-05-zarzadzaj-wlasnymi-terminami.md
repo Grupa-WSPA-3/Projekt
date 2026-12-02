@@ -31,9 +31,9 @@
 
 - **2a.** Użytkownik nie ma roli Wykładowca → System odmawia operacji i nie zmienia danych (BR-04).
 - **6a.** Początek terminu jest w przeszłości albo koniec nie następuje po początku → System pokazuje błąd walidacji i nie tworzy terminu (BR-01).
-- **4a.** Wybrany termin należy do innego wykładowcy → System odmawia edycji (BR-04).
-- **4b.** Wykładowca próbuje zmienić datę lub godzinę terminu z aktywnymi zapisami → System blokuje edycję zgodnie z BR-05; Wykładowca może anulować termin i utworzyć nowy.
-- **4c.** Termin zostaje anulowany, ale nadal znajduje się na wcześniejszej liście → System nie może przedstawiać go jako dostępnego do zapisu (BR-06).
+- **4a-1.** Wybrany termin należy do innego wykładowcy → System odmawia edycji i nie zmienia danych (BR-04).
+- **4a-2.** Wykładowca próbuje zmienić datę lub godzinę terminu z aktywnymi zapisami → System blokuje edycję zgodnie z BR-05; Wykładowca może anulować termin i utworzyć nowy.
+- **4b-1.** Termin został anulowany, ale nadal znajduje się na wcześniej pobranej liście → System nie przedstawia go jako dostępnego do zapisu i odświeża status (BR-06).
 
 ## Warunki końcowe
 
