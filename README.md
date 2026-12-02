@@ -26,7 +26,7 @@ SKW ma uporządkować zapisy na konsultacje wykładowców w jednym miejscu. Stud
 | Wymagania 0.2: N, FR, NFR, BR, ograniczenia, historyjki i MoSCoW | [docs/03-wymagania.md](docs/03-wymagania.md) |
 | Procesy AS-IS / TO-BE | [docs/04-procesy/README.md](docs/04-procesy/README.md) |
 | Macierz śledzenia | [docs/macierz-sledzenia.md](docs/macierz-sledzenia.md) |
-| Aktorzy i kandydaci przypadków użycia | [docs/05-przypadki-uzycia/README.md](docs/05-przypadki-uzycia/README.md) |
+| Aktorzy, diagram PU i 5 scenariuszy szczegółowych | [docs/05-przypadki-uzycia/README.md](docs/05-przypadki-uzycia/README.md) |
 | C4 L1 — kontekst | [docs/06-architektura/kontekst.md](docs/06-architektura/kontekst.md) |
 | C4 L2 — kontenery i wpływ NFR | [docs/06-architektura/kontenery.md](docs/06-architektura/kontenery.md) |
 | Make-or-buy | [docs/06-architektura/make-or-buy.md](docs/06-architektura/make-or-buy.md) |
