@@ -134,7 +134,7 @@ Poniższe wartości są **przykładowymi danymi testowymi**, a nie informacjami 
 
 - **Given** `WYK-001` jest zalogowany i wprowadza termin 10.12.2026, 12:00–12:30, **When** zapisuje termin, **Then** system tworzy jeden aktywny termin, ponieważ początek jest przyszły, a koniec późniejszy od początku (BR-01).
 - **Given** `WYK-001` wprowadza termin rozpoczynający się 01.12.2026 albo przedział 12:30–12:00, **When** próbuje go zapisać przy zegarze testowym 02.12.2026, **Then** system odrzuca dane i nie tworzy terminu (BR-01).
-- **Given** `TERM-08` należy do `WYK-001` i ma 2 aktywne zapisy studentów, **When** `WYK-001` potwierdza anulowanie terminu, **Then** termin przestaje być dostępny, a oba powiązane aktywne zapisy otrzymują jednoznaczny status wskazujący odwołanie terminu (FR-14, BR-06).
+- **Given** `TERM-08` należy do `WYK-001` i ma limit 1 oraz 1 aktywny zapis studenta, **When** `WYK-001` potwierdza anulowanie terminu, **Then** termin przestaje być dostępny, powiązany aktywny zapis otrzymuje jednoznaczny status wskazujący odwołanie terminu (FR-14, BR-06).
 - **Given** `TERM-08` należy do `WYK-001`, **When** `WYK-002` próbuje zmienić lub anulować ten termin, **Then** system odmawia operacji i nie zmienia danych (BR-04).
 - **Given** `TERM-08` ma aktywny zapis, **When** `WYK-001` próbuje zmienić datę lub godzinę, **Then** system blokuje edycję zgodnie z BR-05.
 
