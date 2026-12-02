@@ -32,7 +32,7 @@
 
 - **6a.** Zapis należy do innej osoby albo użytkownik nie ma roli Student → System odmawia dostępu bez zmiany danych (BR-04).
 - **7a.** Zapis został już anulowany lub ma inny nieaktywny status → System informuje o aktualnym statusie i nie wykonuje ponownej zmiany (BR-07).
-- **7b.** Upłynął dopuszczalny czas anulowania → obecnie reguła czasu nie ustalona; System nie powinien stosować wymyślonego limitu. Po rozstrzygnięciu Q-03 należy внести uzgodnioną walidację, jeżeli będzie wymagana.
+- **7b.** Upłynął dopuszczalny czas anulowania → obecnie reguła czasu nie ustalona; System nie powinien stosować wymyślonego limitu. Po rozstrzygnięciu Q-03 należy dodać uzgodnioną walidację, jeżeli będzie wymagana.
 
 ## Warunki końcowe
 
