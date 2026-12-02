@@ -28,7 +28,8 @@
 
 ## Wyjątki
 
-- **4a.** Termin został anulowany lub przestał spełniać warunki dostępności między wyszukiwaniem a wyświetleniem szczegółów → System nie przedstawia go jako dostępnego i odświeża wyniki (BR-06).
+- **4a.** Termin został anulowany między wyszukiwaniem a wyświetleniem szczegółów → System nie przedstawia go jako dostępnego i odświeża wyniki (BR-06).
+- **4b.** Ostatnie wolne miejsce zostało zajęte między wyszukiwaniem a wyświetleniem szczegółów → System pokazuje aktualny brak dostępności i nie przedstawia terminu jako możliwego do zapisu (BR-02).
 - **2a.** Sesja wygasła albo użytkownik nie ma roli Student → System odmawia dostępu do chronionego działania i nie ujawnia danych.
 
 ## Warunki końcowe
