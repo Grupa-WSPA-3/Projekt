@@ -8,32 +8,32 @@ Kody potrzeb N-xx, FR-xx, NFR-xx, BR-xx, US-xx, P-xx oraz UC-xx są spójne z do
 ## 1. Macierz wymagań funkcjonalnych
 
 | Potrzeba | Wymaganie | Historyjka | MoSCoW | Proces | PU |
-|---|---|---|---|---|
-| N-09 | FR-01 — logowanie aktywnego konta | US-01 | Must | warunek wejściowy P-01, P-02 i P-03: użytkownik jest zalogowany | UC-01 |
-| N-09 | FR-02 — dostęp zgodny z rolą | US-01 | Must | kontrola uprawnień w P-01.5–P-01.10, P-02.2, P-03.2 | UC-02 |
-| N-01, N-04 | FR-03 — lista przyszłych dostępnych terminów | US-02 | Must | P-01.1, P-01.3 | UC-02 |
-| N-02 | FR-04 — filtrowanie po wykładowcy | US-02 | Should | P-01.2–P-01.3 | UC-02 |
-| N-02 | FR-05 — filtrowanie po dacie | US-02 | Should | P-01.2–P-01.3 | UC-03 |
-| N-03 | FR-06 — szczegóły terminu | US-02 | Should | P-01.4 | UC-03 |
-| N-04 | FR-07 — zapis studenta na termin | US-03 | Must | P-01.5, P-01.9 | UC-03 |
-| N-04 | FR-08 — atomowa kontrola limitu w chwili zatwierdzania | US-03 | Must | P-01.8 | UC-03 |
-| N-04 | FR-09 — brak duplikatu aktywnego zapisu | US-03 | Must | P-01.7, P-01.12 | UC-03 |
-| N-05 | FR-10 — anulowanie własnego zapisu | US-04 | Must | P-03.1–P-03.6 | UC-04 |
-| N-06 | FR-11 — utworzenie terminu przez wykładowcę | US-05 | Must | P-02.3–P-02.7 | | UC-05 |
-| N-06 | FR-12 — edycja własnego terminu bez aktywnych zapisów | US-05 | Should | P-02.3–P-02.7 | UC-05 |
-| N-07, N-09 | FR-13 — lista zapisów dla własnego terminu | US-06 | Should | P-02.3, P-02.8 | UC-06 |
-| N-06, N-10 | FR-14 — anulowanie własnego terminu i aktualizacja zapisów | US-05 | Must | P-02.3, P-02.6–P-02.8 | UC-05 |
-| N-08 | FR-15 — administracja kontami i rolami | US-07 | Should | — (osobny proces administracyjny nie jest częścią P-01…P-03) | UC-07 |
-| N-10 | FR-16 — status własnego zapisu / odwołanego terminu | US-04, US-05 | Should | P-01.10, P-02.8, P-03.6 | UC-04, UC-05 |
-| N-10 | FR-17 — komunikat o wyniku operacji zapisu | US-03, US-04 | Must | P-01.10–P-01.13, P-03.6 | UC-03 |
-| N-04, N-10 | FR-18 — odmowa zapisu na termin niedostępny | US-03 | Should | P-01.6, P-01.8, P-01.11, P-01.13 | UC-03 |
+|---|---|---|---|---|---|
+| N-09 | FR-01 — logowanie aktywnego konta | US-01 | Must | warunek wejściowy P-01, P-02 i P-03: użytkownik jest zalogowany | UC-01 | UC-01 
+| N-09 | FR-02 — dostęp zgodny z rolą | US-01 | Must | kontrola uprawnień w P-01.5–P-01.10, P-02.2, P-03.2 | UC-02 | UC-01 
+| N-01, N-04 | FR-03 — lista przyszłych dostępnych terminów | US-02 | Must | P-01.1, P-01.3 | UC-02 | UC-02 
+| N-02 | FR-04 — filtrowanie po wykładowcy | US-02 | Should | P-01.2–P-01.3 | UC-02 | UC-02 
+| N-02 | FR-05 — filtrowanie po dacie | US-02 | Should | P-01.2–P-01.3 | UC-03 | UC-02 
+| N-03 | FR-06 — szczegóły terminu | US-02 | Should | P-01.4 | UC-03 | UC-02 
+| N-04 | FR-07 — zapis studenta na termin | US-03 | Must | P-01.5, P-01.9 | UC-03 | UC-03 
+| N-04 | FR-08 — atomowa kontrola limitu w chwili zatwierdzania | US-03 | Must | P-01.8 | UC-03 | UC-03 
+| N-04 | FR-09 — brak duplikatu aktywnego zapisu | US-03 | Must | P-01.7, P-01.12 | UC-03 | UC-03 
+| N-05 | FR-10 — anulowanie własnego zapisu | US-04 | Must | P-03.1–P-03.6 | UC-04 | UC-04 
+| N-06 | FR-11 — utworzenie terminu przez wykładowcę | US-05 | Must | P-02.3–P-02.7 | | UC-05 | UC-05 
+| N-06 | FR-12 — edycja własnego terminu bez aktywnych zapisów | US-05 | Should | P-02.3–P-02.7 | UC-05 | UC-05 
+| N-07, N-09 | FR-13 — lista zapisów dla własnego terminu | US-06 | Should | P-02.3, P-02.8 | UC-06 | UC-06 
+| N-06, N-10 | FR-14 — anulowanie własnego terminu i aktualizacja zapisów | US-05 | Must | P-02.3, P-02.6–P-02.8 | UC-05 | UC-05 
+| N-08 | FR-15 — administracja kontami i rolami | US-07 | Should | — (osobny proces administracyjny nie jest częścią P-01…P-03) | UC-07 | UC-07 
+| N-10 | FR-16 — status własnego zapisu / odwołanego terminu | US-04, US-05 | Should | P-01.10, P-02.8, P-03.6 | UC-04, UC-05 | UC-04, UC-05 
+| N-10 | FR-17 — komunikat o wyniku operacji zapisu | US-03, US-04 | Must | P-01.10–P-01.13, P-03.6 | UC-03 | UC-03 
+| N-04, N-10 | FR-18 — odmowa zapisu na termin niedostępny | US-03 | Should | P-01.6, P-01.8, P-01.11, P-01.13 | UC-03 | UC-03 
 
 **Uwaga dotycząca pustego procesu:** FR-15 jest funkcją administratora i nie mieści się w trzech wybranych procesach studenta / wykładowcy P-01…P-03. W kolumnie Proces pozostaje „—”, ale FR-15 ma cel aktora w UC-07. Nie dopisujemy fikcyjnego procesu BPMN.
 
 ## 2. Śledzenie wymagań niefunkcjonalnych
 
 | ID | Kategoria ISO/IEC 25010:2023 | Powiązane potrzeby / wymagania | Proces / miejsce weryfikacji |
-|---|---|---|---|
+|---|---|---|---|---|---|
 | NFR-01 | Przydatność funkcjonalna (*functional suitability*) | wszystkie historyjki Must | odbiór kryteriów US-01…US-05 i powiązanych FR |
 | NFR-02 | Efektywność działania (*performance efficiency*) | N-01, N-02; FR-03…FR-06 | P-01.1–P-01.3; test obciążeniowy |
 | NFR-03 | Kompatybilność (*compatibility*) | N-01, N-04 | przeglądanie / zapis w obsługiwanych przeglądarkach; P-01 |
@@ -48,7 +48,7 @@ Charakterystyka Safety została omówiona w wymaganiach i uznana za nieadekwatn�
 ## 3. Śledzenie reguł biznesowych
 
 | Reguła | Proces / krok | Wymagania |
-|---|---|---|
+|---|---|---|---|---|---|
 | BR-01 — poprawny zakres dat i termin w przyszłości | P-02.5; P-01.6 | FR-11, FR-12, FR-18 |
 | BR-02 — limit aktywnych zapisów | P-01.3, P-01.8, P-01.9 | FR-03, FR-07, FR-08, FR-18 |
 | BR-03 — brak duplikatu aktywnego zapisu | P-01.7 | FR-09 |
