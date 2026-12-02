@@ -26,7 +26,9 @@ Dokumentacja opisuje zakres, wymagania, procesy biznesowe, model architektury og
 
 ## Przypadki użycia
 
-- [05-przypadki-uzycia/README.md](05-przypadki-uzycia/README.md) — aktorzy, mapowanie US → UC, katalog przypadków użycia i scenariusz UC-05.
+- [05-przypadki-uzycia/README.md](05-przypadki-uzycia/README.md) — aktorzy, diagram PU PlantUML/SVG, mapowanie US → UC oraz 5 scenariuszy szczegółowych.
+- [diagram-pu.puml](05-przypadki-uzycia/diagram-pu.puml) i [diagram-pu.svg](05-przypadki-uzycia/diagram-pu.svg) — źródło diagramu PU i eksport.
+- Scenariusze: [UC-02](05-przypadki-uzycia/UC-02-przegladaj-i-wyszukaj-konsultacje.md), [UC-03](05-przypadki-uzycia/UC-03-zapisz-sie-na-konsultacje.md), [UC-04](05-przypadki-uzycia/UC-04-anuluj-wlasny-zapis.md), [UC-05](05-przypadki-uzycia/UC-05-zarzadzaj-wlasnymi-terminami.md), [UC-06](05-przypadki-uzycia/UC-06-wyswietl-liste-zapisow.md).
 
 ## Architektura — 06-architektura/
 

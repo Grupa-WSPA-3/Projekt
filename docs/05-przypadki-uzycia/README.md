@@ -1,74 +1,79 @@
-# Przypadki użycia — aktorzy, historyjki i kandydaci UC
+# Przypadki użycia — aktorzy, historyjki i katalog PU
 
 **Wersja pakietu:** M1 / 0.5  
-**Status:** katalog kandydatów wyprowadzonych z historyjek US-01…US-07 i wymagań FR.
+**Status:** roboczy katalog i diagram PU; scenariusze szczegółowe przygotowane do przeglądu zespołu.
 
 ## Aktorzy
+
+Aktorzy diagramu PU są zgodni z aktorami na diagramie kontekstu C4 L1 (docs/06-architektura/kontekst.md). W v1 nie pokazujemy aktorów-systemów zewnętrznych, ponieważ integracje SSO, poczty i planu zajęć pozostają poza zakresem.
 
 | Aktor | Odpowiedzialność | Historyjki |
 |---|---|---|
 | Student | przegląda konsultacje, wyszukuje terminy, zapisuje się i anuluje własny zapis | US-01, US-02, US-03, US-04 |
-| Wykładowca | zarządza własnymi terminami i przegląda listy zapisów | US-01, US-05, US-06 |
+| Wykładowca | zarządza własnymi terminami i przegląda listy zapisów dla własnych terminów | US-01, US-05, US-06 |
 | Administrator | zarządza aktywnością kont i przypisaniem ról | US-01, US-07 |
 
-## Mapowanie aktor → historyjka → kandydat UC
+## Diagram przypadków użycia
 
-| Aktor | Historyjka | Cel użytkownika | Kandydaci UC | Powiązane FR |
+![Diagram przypadków użycia SKW](diagram-pu.svg)
+
+- Źródło edytowalne PlantUML: [diagram-pu.puml](diagram-pu.puml)
+- Eksport SVG: [diagram-pu.svg](diagram-pu.svg)
+
+UC-01 „Zaloguj się” jest osobnym celem użytkownika. Pozostałe chronione przypadki użycia zakładają aktywną sesję; logowania nie modelujemy jako relacji <<include>> do każdego PU. Diagram nie zawiera relacji <<include>> ani <<extend>>, ponieważ obecny zakres nie wymaga potwierdzonego wspólnego lub warunkowego zachowania, które należałoby w ten sposób wydzielić.
+
+## Mapowanie aktor → historyjka → PU
+
+| Aktor | Historyjka | Cel użytkownika | Przypadek użycia | Powiązane FR |
 |---|---|---|---|---|
-| Student | US-01 | zalogować się i korzystać z funkcji roli | UC-01 — Zaloguj się | FR-01, FR-02 |
-| Student | US-02 | znaleźć przyszłą konsultację i sprawdzić szczegóły | UC-02 — Przeglądaj dostępne konsultacje; UC-03 — Wyszukaj konsultacje; UC-04 — Wyświetl szczegóły terminu | FR-03…FR-06 |
-| Student | US-03 | zarezerwować dostępne miejsce | UC-05 — Zapisz się na konsultację | FR-07, FR-08, FR-09, FR-17, FR-18 |
-| Student | US-04 | anulować własny zapis | UC-06 — Anuluj własny zapis | FR-10, FR-16 |
-| Wykładowca | US-01 | zalogować się i korzystać z funkcji roli | UC-01 — Zaloguj się | FR-01, FR-02 |
-| Wykładowca | US-05 | zarządzać własnymi terminami | UC-07 — Utwórz termin; UC-08 — Edytuj termin; UC-09 — Anuluj termin | FR-11, FR-12, FR-14, FR-16 |
-| Wykładowca | US-06 | przygotować się do konsultacji, przeglądając zapisy | UC-10 — Wyświetl listę zapisów | FR-13 |
-| Administrator | US-01 | zalogować się i korzystać z funkcji roli | UC-01 — Zaloguj się | FR-01, FR-02 |
-| Administrator | US-07 | zarządzać kontami i rolami | UC-11 — Zarządzaj kontami i rolami | FR-15 |
+| Student | US-01 | zalogować się i uzyskać dostęp zgodny z rolą | UC-01 — Zaloguj się | FR-01, FR-02 |
+| Student | US-02 | znaleźć przyszłą konsultację i sprawdzić szczegóły | UC-02 — Przeglądaj i wyszukaj konsultacje | FR-03, FR-04, FR-05, FR-06 |
+| Student | US-03 | zarezerwować dostępne miejsce | UC-03 — Zapisz się na konsultację | FR-07, FR-08, FR-09, FR-17, FR-18 |
+| Student | US-04 | anulować własny zapis | UC-04 — Anuluj własny zapis | FR-10, FR-16 |
+| Wykładowca | US-01 | zalogować się i uzyskać dostęp zgodny z rolą | UC-01 — Zaloguj się | FR-01, FR-02 |
+| Wykładowca | US-05 | utrzymywać aktualną ofertę własnych konsultacji | UC-05 — Zarządzaj własnymi terminami | FR-11, FR-12, FR-14, FR-16 |
+| Wykładowca | US-06 | przygotować się do konsultacji, przeglądając listę zapisów | UC-06 — Wyświetl listę zapisów | FR-13 |
+| Administrator | US-01 | zalogować się i uzyskać dostęp zgodny z rolą | UC-01 — Zaloguj się | FR-01, FR-02 |
+| Administrator | US-07 | zarządzać kontami i rolami | UC-07 — Zarządzaj kontami i rolami | FR-15 |
 
-## Katalog kandydatów przypadków użycia
+## Katalog przypadków użycia
 
 | ID | Przypadek użycia | Aktor główny | Powiązane FR | Proces |
 |---|---|---|---|---|
-| UC-01 | Zaloguj się | Student / Wykładowca / Administrator | FR-01, FR-02 | P-01, P-02, P-03 |
-| UC-02 | Przeglądaj dostępne konsultacje | Student | FR-03 | P-01 |
-| UC-03 | Wyszukaj konsultacje | Student | FR-04, FR-05 | P-01 |
-| UC-04 | Wyświetl szczegóły terminu | Student | FR-06 | P-01 |
-| UC-05 | Zapisz się na konsultację | Student | FR-07, FR-08, FR-09, FR-17, FR-18 | P-01 |
-| UC-06 | Anuluj własny zapis | Student | FR-10, FR-16 | P-03 |
-| UC-07 | Utwórz termin konsultacji | Wykładowca | FR-11 | P-02 |
-| UC-08 | Edytuj termin konsultacji | Wykładowca | FR-12 | P-02 |
-| UC-09 | Anuluj termin konsultacji | Wykładowca | FR-14, FR-16 | P-02 |
-| UC-10 | Wyświetl listę zapisów | Wykładowca | FR-13 | P-02 |
-| UC-11 | Zarządzaj kontami i rolami | Administrator | FR-15 | poza P-01…P-03 |
+| UC-01 | Zaloguj się | Student / Wykładowca / Administrator | FR-01, FR-02 | warunek wejściowy dla operacji chronionych |
+| UC-02 | Przeglądaj i wyszukaj konsultacje | Student | FR-03, FR-04, FR-05, FR-06 | P-01.1–P-01.4 |
+| UC-03 | Zapisz się na konsultację | Student | FR-07, FR-08, FR-09, FR-17, FR-18 | P-01.4–P-01.13 |
+| UC-04 | Anuluj własny zapis | Student | FR-10, FR-16 | P-03.1–P-03.6 |
+| UC-05 | Zarządzaj własnymi terminami | Wykładowca | FR-11, FR-12, FR-14, FR-16 | P-02.1–P-02.7 |
+| UC-06 | Wyświetl listę zapisów | Wykładowca | FR-13 | P-02.1–P-02.3, P-02.8 |
+| UC-07 | Zarządzaj kontami i rolami | Administrator | FR-15 | poza P-01…P-03; osobny proces administracyjny nie jest jeszcze modelowany |
 
-## Scenariusz UC-05 — Zapisz się na konsultację
+## Scenariusze szczegółowe
 
-**Warunek wstępny:** Student jest zalogowany; istnieje przyszły i aktywny termin.  
-**Wyzwalacz:** Student wybiera funkcję zapisu dla wybranego terminu.
+Materiały na zajęcia 8 wymagają 3–5 scenariuszy według wzoru z części F. Przygotowano pięć:
 
-1. Student otwiera szczegóły terminu.
-2. System prezentuje datę, godzinę, wykładowcę, status i dostępność.
-3. Student zatwierdza zapis.
-4. Backend ponownie sprawdza status terminu, limit miejsc, rolę i aktywny zapis studenta.
-5. Backend atomowo tworzy zapis, jeśli warunki są spełnione.
-6. System pokazuje potwierdzenie i nowy status.
+1. [UC-02 — Przeglądaj i wyszukaj konsultacje](UC-02-przegladaj-i-wyszukaj-konsultacje.md)
+2. [UC-03 — Zapisz się na konsultację](UC-03-zapisz-sie-na-konsultacje.md)
+3. [UC-04 — Anuluj własny zapis](UC-04-anuluj-wlasny-zapis.md)
+4. [UC-05 — Zarządzaj własnymi terminami](UC-05-zarzadzaj-wlasnymi-terminami.md)
+5. [UC-06 — Wyświetl listę zapisów](UC-06-wyswietl-liste-zapisow.md)
 
-**Alternatywy:** brak miejsca, termin anulowany lub przeszły — system odmawia; istniejący aktywny zapis — system nie tworzy duplikatu; równoczesne próby — tylko jedna może zająć ostatnie miejsce.
+Scenariusze opisują cele aktorów, a nie ekrany ani kliknięcia. Każdy obejmuje przepływ główny, alternatywy, wyjątki, warunki końcowe, powiązane BR i otwarte kwestie. Otwarte pytania (np. Q-03 dotyczące terminu anulowania zapisu) pozostają nierozstrzygnięte; dokumentacja nie zakłada odpowiedzi klienta.
 
-## Pokrycie historyjek Must
+## Pokrycie historyjek i wymagań Must
 
-| Historyjka | Must FR | Kandydaci UC |
+| Historyjka | Must FR | PU |
 |---|---|---|
 | US-01 | FR-01, FR-02 | UC-01 |
-| US-02 | FR-03 | UC-02; UC-03 i UC-04 pokrywają wymagania Should |
-| US-03 | FR-07, FR-08, FR-09, FR-17 | UC-05 |
-| US-04 | FR-10 | UC-06 |
-| US-05 | FR-11, FR-14 | UC-07, UC-09 |
-| US-06 | brak Must (Should) | UC-10 |
-| US-07 | brak Must (Should) | UC-11 |
+| US-02 | FR-03 | UC-02; FR-04…FR-06 są Should i zawarte w tym samym celu wyszukania konsultacji |
+| US-03 | FR-07, FR-08, FR-09, FR-17 | UC-03 |
+| US-04 | FR-10 | UC-04 |
+| US-05 | FR-11, FR-14 | UC-05 |
+| US-06 | brak Must (Should) | UC-06 |
+| US-07 | brak Must (Should) | UC-07 |
 
-Wszystkie wymagania Must są przypisane do co najmniej jednej historyjki i kandydata UC. Pełny diagram UML przypadków użycia i scenariusze alternatywne można rozwinąć podczas dalszego modelowania.
+Wszystkie wymagania Must mają co najmniej jeden cel PU. Nie każde FR wymaga osobnego PU: filtrowanie, szczegóły terminu, alternatywy edycji i anulowania są częścią większych celów aktorów.
 
 ## Zakres poza v1
 
-Nie opisano integracji SSO, powiadomień e-mail/SMS, wideokonferencji, płatności ani rezerwacji cyklicznych, ponieważ nie należą do zakresu pierwszej wersji.
+Nie modelujemy integracji SSO, powiadomień e-mail/SMS, wideokonferencji, płatności, synchronizacji z planem zajęć ani rezerwacji cyklicznych, ponieważ nie należą do potwierdzonego zakresu pierwszej wersji.
