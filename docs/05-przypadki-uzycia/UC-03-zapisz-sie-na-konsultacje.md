@@ -34,6 +34,7 @@
 - **6a.** Student ma już aktywny zapis na ten sam termin → System odmawia utworzenia duplikatu (BR-03).
 - **7a.** Ostatnie miejsce zostało zajęte wcześniej przez innego Studenta → System odmawia zapisu z powodu braku miejsca (BR-02).
 - **7b.** Dwie osoby próbują zająć ostatnie miejsce równocześnie → System atomowo zapisuje najwyżej jedną osobę; druga otrzymuje odmowę z powodu braku miejsca (BR-02).
+- **8a.** System nie może zakończyć zapisu → System nie pozostawia aktywnego zapisu bez zajętego miejsca ani zajętego miejsca bez odpowiadającego mu aktywnego zapisu; pokazuje informację o niepowodzeniu (BR-07, FR-17).
 - **4a.** Sesja wygasła albo użytkownik nie ma uprawnień Studenta → System odmawia operacji bez zmiany danych (BR-04).
 
 ## Warunki końcowe
