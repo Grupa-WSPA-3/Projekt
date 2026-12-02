@@ -11,7 +11,9 @@
 | Warunki początkowe | Wykładowca jest zalogowany (UC-01). Terminy mogą istnieć lub nie. |
 | Wyzwalacz | Wykładowca chce opublikować nowy termin albo zmienić lub odwołać własny termin. |
 
-## Scenariusz główny (ścieżka sukcesu — utworzenie terminu)
+## Scenariusz główny (ścieżka sukcesu)
+
+Poniższa ścieżka przedstawia wariant utworzenia terminu. Edycja i anulowanie własnego terminu są opisane jako scenariusze alternatywne.
 
 1. Wykładowca otwiera zarządzanie własnymi terminami.
 2. System sprawdza rolę Wykładowca.
