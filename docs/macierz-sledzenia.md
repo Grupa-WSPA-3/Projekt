@@ -1,7 +1,7 @@
 # Macierz śledzenia wymagań — SKW
 
 **Wersja:** 0.3 — macierz po walkthrough procesów na etapie 5  
-**Zakres:** potrzeba → wymaganie → historyjka → priorytet MoSCoW → proces / krok.
+**Zakres:** potrzeba → wymaganie → historyjka → priorytet MoSCoW → proces / krok → przypadek użycia (PU).
 
 Kody potrzeb N-xx, FR-xx, NFR-xx, BR-xx, US-xx, P-xx oraz UC-xx są spójne z dokumentami wymagań, procesów i przypadków użycia. Kolumna PU wskazuje cel aktora realizujący wymaganie; jedno PU może obejmować kilka FR, a jedno FR może być obsługiwane w kilku PU.
 
