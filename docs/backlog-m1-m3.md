@@ -3,27 +3,44 @@
 **Wersja pakietu:** M1 / 0.5  
 **Zasada:** jedno Issue jest jednym zadaniem źródłowym. Widoki M1, M2 i M3 filtrują ten sam zestaw elementów — nie tworzą kopii Issues.
 
-## Widoki tabelaryczne GitHub Projects
+## GitHub Projects — widok Board
 
-Utworzyć jeden GitHub Project dla repozytorium SKW i dodać widoki typu **Table**:
+Utworzyć **jeden GitHub Project** dla repozytorium SKW i prowadzić backlog w widoku typu **Board**. Nie tworzyć osobnych kopii Issue dla kolejnych etapów.
+
+### Kolumny Board
+
+Board grupujemy według pola **Status** i używamy następujących kolumn:
+
+| Kolumna | Kiedy przenieść kartę |
+|---|---|
+| Todo | zadanie jest zapisane, ma właściciela i kryterium ukończenia, ale prace jeszcze się nie rozpoczęły |
+| In progress | właściciel faktycznie pracuje nad zadaniem |
+| Review | rezultat jest gotowy i oczekuje na sprawdzenie / PR review |
+| Done | kryteria akceptacji spełniono, wymagany review zakończono, a wynik jest w `main` |
+
+Nie ustawiamy `Done` tylko dlatego, że istnieje PR. Zadanie pozostaje w `Review`, dopóki zmiana nie zostanie sprawdzona i scalona.
+
+### Widoki Board
+
+W tym samym GitHub Project utworzyć zapisane widoki typu **Board**:
 
 | Widok | Filtr | Co pokazuje |
 |---|---|---|
-| 00 — Wszystkie Issues | bez filtra etapu | cały backlog zespołu |
-| 01 — M1: Specyfikacja wymagań | Milestone = M1 | wymagania, procesy, C4, ADR, ryzyka, UC i organizacja pracy |
+| 00 — Wszystkie zadania | bez filtra Milestone | cały backlog zespołu |
+| 01 — M1: Specyfikacja wymagań | Milestone = M1 | wymagania, procesy, C4, ADR, ryzyka i organizację pracy |
 | 02 — M2: Projekt techniczny | Milestone = M2 | doprecyzowanie modelu technicznego i otwartych decyzji |
-| 03 — M3: Projekt kompletny | Milestone = M3 | implementacja, testy i kompletacja projektu |
+| 03 — M3: Projekt kompletny | Milestone = M3 | implementację, testy i kompletację projektu |
 
-Widoki korzystają z tej samej kolekcji Issues. Gdy zmienisz pole Milestone z M1 na M2, zadanie znika z widoku M1 i pojawia się w M2. Gdy zmienisz Status z Todo na In progress, zmienia się jego pozycja / grupa statusu we wszystkich widokach. Nie kopiujemy Issue do drugiej tabeli.
+Każdy widok używa tych samych Issues i tego samego pola Status. Filtr Milestone decyduje, które karty są widoczne na danym Board. Zmiana Status przesuwa kartę między kolumnami we wszystkich widokach; zmiana Milestone przenosi ją do odpowiedniego widoku. Nie kopiujemy Issue do osobnej tablicy.
 
 ## Zalecane pola Project
 
 | Pole | Typ / wartości | Zastosowanie |
 |---|---|---|
-| Status | Todo / In progress / Review / Done | rzeczywisty etap wykonania |
+| Status | Todo / In progress / Review / Done | kolumna Board i rzeczywisty etap wykonania |
 | Assignees | użytkownicy GitHub | jeden główny właściciel |
 | Priority | P0 / P1 / P2 | kolejność realizacji |
-| Milestone | M1 / M2 / M3 | etap / widok projektu |
+| Milestone | M1 / M2 / M3 | filtr widoków Board i etap projektu |
 | Type | Epic / Task / Question / Risk | rodzaj elementu |
 | Parent / Sub-issue | relacja Issue | podział większej pracy na mniejsze zadania |
 | Blocked by / Blocking | relacja zależności | wskazuje, co musi zostać zakończone wcześniej |
