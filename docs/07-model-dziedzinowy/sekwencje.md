@@ -23,10 +23,15 @@ sequenceDiagram
 
     alt Student ma ważne pierwszeństwo do tego terminu
         API->>API: Zweryfikuj pierwszeństwoDo > teraz
-        API->>DB: Zapisz aktywny zapis, zachowując limit miejsc
-        DB-->>API: Zapis utworzony
-        API-->>SPA: Wynik pozytywny — zapis z pierwszeństwem
-        SPA-->>Student: Potwierdzenie i informacja o pierwszeństwie
+        API->>DB: Atomowo sprawdź limit i utwórz zapis
+        alt Miejsce nadal dostępne
+            DB-->>API: Zapis utworzony
+            API-->>SPA: Wynik pozytywny — zapis z pierwszeństwem
+            SPA-->>Student: Potwierdzenie i informacja o pierwszeństwie
+        else Brak miejsca
+            API-->>SPA: Odmowa — limit osiągnięty
+            SPA-->>Student: Komunikat o braku miejsca
+        end
     else Brak pierwszeństwa lub okno 24 h minęło
         API->>DB: Sprawdź zwykłą dostępność i limit atomowo
         alt Jest wolne miejsce i brak duplikatu
@@ -73,7 +78,8 @@ sequenceDiagram
         DB-->>API: Termin docelowy lub brak wyniku
         API-->>SPA: Potwierdzenie odwołania i liczba powiadomień
         SPA-->>Lecturer: Potwierdzenie operacji
-        DB-->>Student: Powiadomienie jest dostępne w skrzynce aplikacji
+        API-->>SPA: Powiadomienie dostępne w skrzynce aplikacji
+        SPA-->>Student: Informacja o nowym powiadomieniu po zalogowaniu
         Student->>SPA: Otwiera listę powiadomień
         SPA->>API: pobierzMojePowiadomienia()
         API->>DB: Odczytaj powiadomienia odbiorcy
