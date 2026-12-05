@@ -33,12 +33,14 @@ rectangle "SKW — System obsługi konsultacji wykładowców" {
   usecase "UC-05\nZarządzaj własnymi\nterminami" as UC05
   usecase "UC-06\nWyświetl listę zapisów" as UC06
   usecase "UC-07\nZarządzaj kontami\ni rolami" as UC07
+  usecase "UC-08\\nOdwołaj własny termin" as UC08
 
   ' Wymuszenie dwóch czytelnych kolumn przypadków użycia
   UC02 -[hidden]down- UC03
   UC03 -[hidden]down- UC04
   UC05 -[hidden]down- UC06
   UC06 -[hidden]down- UC07
+  UC07 -[hidden]down- UC08
   UC07 -[hidden]down- UC08
   UC02 -[hidden]right- UC05
   UC03 -[hidden]right- UC06
@@ -57,6 +59,7 @@ Student -[#2563EB]- UC04
 Lecturer -[#0F766E]- UC01
 Lecturer -[#0F766E]- UC05
 Lecturer -[#0F766E]- UC06
+Lecturer -[#0F766E]- UC08
 Lecturer -[#0F766E]- UC08
 
 ' Administrator: logowanie oraz zarządzanie kontami i rolami
