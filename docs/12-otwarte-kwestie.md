@@ -19,6 +19,8 @@
 | Q-12 | Czy w przyszłości potrzebna będzie integracja z SSO lub planem zajęć uczelni? | zmienia architekturę; obecnie jest poza zakresem | Maksym Tymoshenko | nie w v1; zapisać jako przyszłe rozszerzenie |
 | Q-13 | Jakie dane kontaktowe lub lokalizacyjne są obowiązkowe przy terminie? | wpływa na słownik i interfejs | Sofiia Vetvytska | do potwierdzenia |
 | Q-14 | Czy status „obecność” / odbyte spotkanie należy rejestrować? | może dodać nową rolę lub funkcję | Alina Semeniuk | poza zakresem bieżącej wersji |
+| Q-15 | Co zrobić, jeżeli najbliższy kolejny termin tego samego wykładowcy jest już pełny albo nie został jeszcze opublikowany? | określa dokładny zakres 24-godzinnego pierwszeństwa i powiązanie Zapisu z terminem priorytetowym | Maksym Tymoshenko | otwarte — [Issue #46](https://github.com/Grupa-WSPA-3/Projekt/issues/46) |
+| Q-16 | Czy powód odwołania jest obowiązkowy i czy wykładowca może odwołać termin na mniej niż 2 godziny przed rozpoczęciem? | wpływa na walidację operacji odwołania i atrybut Termin.powódOdwołania | Maksym Tymoshenko | otwarte — [Issue #47](https://github.com/Grupa-WSPA-3/Projekt/issues/47) |
 
 ## Jak rozstrzygać
 
