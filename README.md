@@ -39,6 +39,7 @@ SKW ma uporządkować zapisy na konsultacje wykładowców w jednym miejscu. Stud
 | Nowy proces P-04 | [docs/04-procesy/P-04-odwolanie-konsultacji.md](docs/04-procesy/P-04-odwolanie-konsultacji.md) |
 | Nowy przypadek UC-08 | [docs/05-przypadki-uzycia/UC-08-odwolaj-termin.md](docs/05-przypadki-uzycia/UC-08-odwolaj-termin.md) |
 | CHANGELOG | [CHANGELOG.md](CHANGELOG.md) |
+| Checklista zajęć 8–9 | [docs/checklista-zajecia-8-9.md](docs/checklista-zajecia-8-9.md) |
 | Backlog M1–M3 | [docs/backlog-m1-m3.md](docs/backlog-m1-m3.md) |
 | Checklista M1 / v0.5 | [docs/checklista-m1-v0.5.md](docs/checklista-m1-v0.5.md) |
 | Otwarte kwestie Q-01…Q-14 | [docs/12-otwarte-kwestie.md](docs/12-otwarte-kwestie.md) |
