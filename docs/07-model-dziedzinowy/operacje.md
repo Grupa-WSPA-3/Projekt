@@ -14,8 +14,8 @@ Każda operacja opisuje żądanie aktora / SPA do Backend API. Nazwy są czasown
 | OP-08 | pobierzListęZapisów | Wykładowca | własny termin | lista zapisów zgodnie z uprawnieniami | termin cudzy, brak dostępu | UC-06 |
 | OP-09 | zarządzajKontemIRolą | Administrator | konto, aktywność, rola docelowa | zmienione konto / rola | brak roli Administrator, konto nie istnieje | UC-07 |
 | OP-10 | odwołajTermin | Wykładowca | własny aktywny termin, opcjonalny powód odwołania | status terminu Odwołany; zapisy otrzymują status Anulowany przez prowadzącego; utworzone powiadomienia i okno pierwszeństwa | termin cudzy, termin już odwołany, brak roli, błędne dane | UC-08 |
-| OP-11 | pobierzMojePowiadomienia | Student | zalogowane konto, opcjonalny filtr odczytu | lista powiadomień aplikacyjnych i aktywnych terminów priorytetowych | brak sesji, brak dostępu do cudzej skrzynki | UC-02, UC-03 |
-| OP-12 | oznaczPowiadomienieJakoOdczytane | Student | powiadomienie należące do zalogowanego konta | status Odczytane | powiadomienie cudze lub nieistniejące | UC-02 |
+| OP-11 | pobierzMojePowiadomienia | Student | zalogowane konto, opcjonalny filtr odczytu | lista powiadomień aplikacyjnych i aktywnych terminów priorytetowych | brak sesji, brak dostępu do cudzej skrzynki | UC-08 |
+| OP-12 | oznaczPowiadomienieJakoOdczytane | Student | powiadomienie należące do zalogowanego konta | status Odczytane | powiadomienie cudze lub nieistniejące | UC-08 |
 
 ## Kontrola pokrycia PU
 
@@ -28,7 +28,7 @@ Każda operacja opisuje żądanie aktora / SPA do Backend API. Nazwy są czasown
 | UC-05 — Zarządzaj własnymi terminami | OP-06, OP-07 |
 | UC-06 — Wyświetl listę zapisów | OP-08 |
 | UC-07 — Zarządzaj kontami i rolami | OP-09 |
-| UC-08 — Odwołaj termin (CR-01) | OP-10 |
+| UC-08 — Odwołaj termin (CR-01), w tym skrzynka studenta | OP-10, OP-11, OP-12 |
 
 Każdy PU ma co najmniej jedną operację systemową. Każda operacja jest przypisana do PU. UC-08 / OP-10 są rozszerzeniem CR-01 i wymagają zatwierdzenia tej zmiany.
 
