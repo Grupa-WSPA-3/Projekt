@@ -1,8 +1,8 @@
 # SKW — System obsługi konsultacji wykładowców
 
 **Przedmiot:** Projekt zespołowy systemu informatycznego cz. 1  
-**Stan dokumentacji:** pakiet M1 / 0.5 — baza przeglądowa; CR-01 (M2) w przygotowaniu w osobnej gałęzi  
-**Wersje szczegółowe artefaktów:** karta 0.3, słownik 0.3, wymagania 0.2; pakiet M1 grupuje je pod wspólną wersją przeglądową 0.5.
+**Stan dokumentacji:** pakiet M1 / 0.5 oraz CR-01 i model dziedzinowy scalone do `main` przez PR #50 i #49  
+**Wersje szczegółowe artefaktów:** karta 0.3, słownik 0.3, wymagania 0.3; pakiet M1 grupuje bazowy zakres pod wspólną wersją przeglądową 0.5.
 
 ## Cel projektu
 
@@ -23,7 +23,7 @@ SKW ma uporządkować zapisy na konsultacje wykładowców w jednym miejscu. Stud
 |---|---|
 | Karta projektu | [docs/01-karta-projektu.md](docs/01-karta-projektu.md) |
 | Słownik dziedzinowy 0.3 | [docs/02-slownik.md](docs/02-slownik.md) |
-| Wymagania 0.2: N, FR, NFR, BR, ograniczenia, historyjki i MoSCoW | [docs/03-wymagania.md](docs/03-wymagania.md) |
+| Wymagania 0.3: N, FR, NFR, BR, ograniczenia, historyjki GWT i MoSCoW | [docs/03-wymagania.md](docs/03-wymagania.md) |
 | Procesy AS-IS / TO-BE | [docs/04-procesy/README.md](docs/04-procesy/README.md) |
 | Macierz śledzenia | [docs/macierz-sledzenia.md](docs/macierz-sledzenia.md) |
 | Aktorzy, diagram PU i 5 scenariuszy szczegółowych | [docs/05-przypadki-uzycia/README.md](docs/05-przypadki-uzycia/README.md) |
@@ -39,6 +39,7 @@ SKW ma uporządkować zapisy na konsultacje wykładowców w jednym miejscu. Stud
 | Nowy proces P-04 | [docs/04-procesy/P-04-odwolanie-konsultacji.md](docs/04-procesy/P-04-odwolanie-konsultacji.md) |
 | Nowy przypadek UC-08 | [docs/05-przypadki-uzycia/UC-08-odwolaj-termin.md](docs/05-przypadki-uzycia/UC-08-odwolaj-termin.md) |
 | CHANGELOG | [CHANGELOG.md](CHANGELOG.md) |
+| Checklista zajęć 5 (archiwalna) | [docs/checklista-zajecia-5.md](docs/checklista-zajecia-5.md) |
 | Checklista zajęć 8–9 | [docs/checklista-zajecia-8-9.md](docs/checklista-zajecia-8-9.md) |
 | Backlog M1–M3 | [docs/backlog-m1-m3.md](docs/backlog-m1-m3.md) |
 | Checklista M1 / v0.5 | [docs/checklista-m1-v0.5.md](docs/checklista-m1-v0.5.md) |
@@ -84,4 +85,4 @@ Pełny indeks: [docs/README.md](docs/README.md)
 
 ## Status CR-01 — stan roboczy
 
-Karta zmiany Temat 4 jest przeanalizowana; Issue #45, Q-15 #46 i Q-16 #47 istnieją. Zmiana jest przygotowywana w gałęzi i nie jest jeszcze zatwierdzona ani scalona. Powiadomienia aplikacyjne nie oznaczają integracji e-mail/SMS. Etykieta `zmiana` i milestone M2 wymagają ręcznego utworzenia w GitHub.
+Karta zmiany Temat 4 została przeanalizowana i scalona do `main` w PR #50. Model dziedzinowy trafił do `main` w PR #49. Decyzja CR-01 i ADR-004 nadal wymagają zatwierdzenia zespołu; Q-15 #46 i Q-16 #47 pozostają otwarte. Powiadomienia są aplikacyjne, bez integracji e-mail/SMS. Etykieta `zmiana` i milestone M2 nadal wymagają utworzenia w GitHub.
