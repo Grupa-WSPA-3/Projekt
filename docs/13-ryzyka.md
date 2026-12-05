@@ -27,13 +27,13 @@
 | R-09 | produktowe | Przyjęte progi wydajności okażą się nieadekwatne do rzeczywistego środowiska. | Profil 5 000 terminów i 50 równoczesnych użytkowników jest założeniem projektowym, nie pomiarem uczelni. | 2 | 2 | 4 | **Akceptacja i monitorowanie:** potwierdzić profil obciążenia przed testem; zmienić NFR, jeśli dane uczelni będą inne. | @Hryak123 | monitorowane | [#31](https://github.com/Grupa-WSPA-3/Projekt/issues/31) |
 | R-10 | projektowe | Brak wzajemnych recenzji i rozpoznawalnego wkładu utrudni ocenę jakości oraz pracy zespołu. | Zmiany mogą trafiać do głównej gałęzi bez przejrzenia przez inną osobę. | 2 | 2 | 4 | **Ograniczanie:** stosować PR template, wymagać recenzenta innego niż autor, dzielić zadania między członków zespołu. | @mtwspa | otwarte | [#34](https://github.com/Grupa-WSPA-3/Projekt/issues/34) |
 | R-11 | produktowe | Nieustalony sposób tworzenia kont i odzyskiwania dostępu doprowadzi do niezgodnego modelu logowania. | Q-05 nie rozstrzyga, kto zakłada konto ani jaki mechanizm będzie dostępny. | 2 | 3 | **6** | **Ograniczanie:** nie zakładać integracji SSO; rozstrzygnąć Q-05 przed wyborem mechanizmu; wydzielić kontrolę ról od dostawcy tożsamości. | @Hryak123 | otwarte | [#22](https://github.com/Grupa-WSPA-3/Projekt/issues/22) |
-| R-12 | produktowe | Wybrane rozwiązanie nie będzie możliwe do wdrożenia lub odtworzenia w środowisku uczelni. | Hosting, baza, kopie i obowiązki administratora nie zostały potwierdzone. | 2 | 2 | 4 | **Ograniczanie:** potwierdzić środowisko i wymagania operacyjne przed zamrożeniem technologii; opisać kopie i odtwarzanie w modelu wdrożenia. | @Hryak123 | otwarte | [#31](https://github.com/Grupa-WSPA-3/Projekt/issues/31) |
+| R-12 | produktowe | Wybrane rozwiązanie nie będzie możliwe do wdrożenia lub odtworzenia w środowisku uczelni. | Hosting, baza, kopie i obowiązki administratora nie zostały potwierdzone. | 2 | 2 | 4 | **Ograniczanie:** potwierdzić środowisko i wymagania operacyjne przed zamrożeniem technologii; opisać kopie i odtwarzanie w modelu wdrożenia. | @Hryak123 | otwarte | [#31](https://github.com/Grupa-WSPA-3/Projekt/issues/31) |\n| R-13 | produktowe | Studentowi może zostać przyznane pierwszeństwo do niewłaściwego terminu albo uprawnienie będzie honorowane poza oknem 24 h. | Nieprecyzyjna reguła wyboru kolejnego terminu (Q-15), granice czasu lub współbieżna próba wykorzystania ostatniego miejsca. | 2 | 3 | **6** | **Ograniczanie:** sprawdzanie uprawnienia i limitu w jednej operacji backendu; testy przed/na/po granicy 24 h; nie omijać limitu ani nie odbierać istniejącego zapisu; rozstrzygnąć Q-15. | @Hryak123 | otwarte | [#45](https://github.com/Grupa-WSPA-3/Projekt/issues/45), [#46](https://github.com/Grupa-WSPA-3/Projekt/issues/46) |
 
 ## Podsumowanie
 
 - Ryzyka projektowe: R-01, R-04, R-06, R-07, R-08, R-10.
-- Ryzyka produktowe: R-02, R-03, R-05, R-09, R-11, R-12.
-- Wysoka ocena (6–9): R-01, R-02, R-03, R-04, R-05, R-08, R-11. Dla każdego wskazano powiązane Issue.
+- Ryzyka produktowe: R-02, R-03, R-05, R-09, R-11, R-12, R-13.
+- Wysoka ocena (6–9): R-01, R-02, R-03, R-04, R-05, R-08, R-11, R-13. Dla każdego wskazano powiązane Issue.
 - Status „zamknięte” wymaga dowodu: odpowiedzi, decyzji, testu, PR lub innego artefaktu.
 
 ## Strategie reakcji
@@ -44,3 +44,4 @@
 | Ograniczanie | zmniejszenie prawdopodobieństwa lub skutku | transakcje, testy, kontrola ról i wcześniejsze potwierdzenie wymagań |
 | Przeniesienie | uzgodnienie odpowiedzialności z inną stroną | wymagania dostępności hostingu ustalone z administratorem uczelni |
 | Akceptacja | świadome przyjęcie niewielkiego ryzyka i monitorowanie | utrzymanie roboczego profilu obciążenia do czasu potwierdzenia |
+\nR-13 dodano po analizie CR-01; właściciel: obszar modelu / architektury. Wartość P×S jest oceną jakościową i wymaga przeglądu zespołu.\n
