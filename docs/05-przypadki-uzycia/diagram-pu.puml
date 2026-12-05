@@ -41,7 +41,6 @@ rectangle "SKW — System obsługi konsultacji wykładowców" {
   UC05 -[hidden]down- UC06
   UC06 -[hidden]down- UC07
   UC07 -[hidden]down- UC08
-  UC07 -[hidden]down- UC08
   UC02 -[hidden]right- UC05
   UC03 -[hidden]right- UC06
   UC04 -[hidden]right- UC07
@@ -59,7 +58,6 @@ Student -[#2563EB]- UC04
 Lecturer -[#0F766E]- UC01
 Lecturer -[#0F766E]- UC05
 Lecturer -[#0F766E]- UC06
-Lecturer -[#0F766E]- UC08
 Lecturer -[#0F766E]- UC08
 
 ' Administrator: logowanie oraz zarządzanie kontami i rolami
