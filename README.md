@@ -62,16 +62,21 @@ W pierwszej wersji nie zakładamy integracji z SSO, serwerem poczty, systemem pl
 
 ## Status akceptacji
 
-Pakiet 0.5 jest przygotowany do przeglądu zespołu. Propozycje ADR-002 i ADR-003 wymagają zatwierdzenia zespołu. Konfiguracja faktycznych widoków GitHub Projects, użycie szablonów w nowym PR i utworzenie tagu v0.5 pozostają osobnymi czynnościami do potwierdzenia w GitHub.
+Pakiet 0.5 jest przygotowany do przeglądu zespołu. Propozycje ADR-002 i ADR-003 wymagają zatwierdzenia zespołu. Tag v0.5 i Release „M1 — specyfikacja wymagań” należy utworzyć zgodnie z materiałami do zajęć 7; tag wskazuje konkretny commit z main i po utworzeniu nie może być przesuwany. Konfiguracja faktycznych widoków GitHub Projects, użycie szablonów w nowym PR oraz publikacja tagu i Release muszą być potwierdzone bezpośrednio w GitHub.
 
 ## Zasady pracy zespołu
 
-1. Każde zadanie ma GitHub Issue, jednego głównego właściciela i kryteria akceptacji.
-2. Powiązane zadania są łączone relacją Parent / Sub-issue lub Blocked by / Blocking, jeżeli istnieje rzeczywista zależność.
-3. Zmiany dokumentacji są przeglądane przez co najmniej jedną osobę inną niż autor.
-4. W opisie PR używamy Closes #numer wyłącznie wtedy, gdy PR rzeczywiście zamyka dane Issue.
-5. Backlog prowadzimy w jednym GitHub Project; widoki M1, M2 i M3 filtrują te same Issues.
-6. Statusy Issues, PR, recenzji i commitów muszą odpowiadać rzeczywistym działaniom zespołu.
+1. Każde samodzielne zadanie ma GitHub Issue, jednego głównego właściciela i sprawdzalne kryteria akceptacji.
+2. Dla każdej niezależnej zmiany tworzymy nową gałąź od aktualnego `main`; jedna gałąź może zawierać kilka commitów dotyczących tego samego Issue.
+3. Nazwy gałęzi mają format `<obszar>/<krotki-opis>`, np. `procesy/p-01`, `wymagania/fr-08`, `docs/przypadki-uzycia`.
+4. Nie wypychamy zmian bezpośrednio do `main`. Każda zmiana przechodzi drogę: gałąź → Pull Request do `main` → review innej osoby → merge.
+5. Każdy PR korzysta z szablonu [.github/pull_request_template.md](.github/pull_request_template.md). `Closes #numer` stosujemy tylko wtedy, gdy PR rzeczywiście kończy zadanie; w pozostałych przypadkach `Relates to #numer`.
+6. Po merge gałąź roboczą można usunąć; commity i Pull Request zachowują historię. Stałą wersję projektu zapisujemy tagiem, którego po utworzeniu nie przesuwamy.
+7. Powiązane zadania łączymy relacją Parent / Sub-issue lub Blocked by / Blocking tylko wtedy, gdy istnieje rzeczywista zależność.
+8. Backlog prowadzimy w jednym GitHub Project; widoki M1, M2 i M3 filtrują te same Issues.
+9. Statusy Issues, PR, recenzji i commitów muszą odpowiadać rzeczywistym działaniom zespołu.
+
+Szczegółowy opis procesu i komend: [docs/workflow-git.md](docs/workflow-git.md).
 
 ## Indeks dokumentacji
 

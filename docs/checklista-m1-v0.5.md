@@ -22,14 +22,14 @@
 | 15 | szablony Issue i PR zapisane w repozytorium | [.github/](../.github/) | [x] szablony dodane |
 | 16 | szablony użyte w co najmniej jednym nowym Issue i PR | [Issue #34](https://github.com/Grupa-WSPA-3/Projekt/issues/34) | [ ] wymaga rzeczywistego PR utworzonego z szablonu i recenzji |
 | 17 | GitHub Projects z widokami M1–M3 i zależnościami | [backlog-m1-m3.md](backlog-m1-m3.md), [Issue #32](https://github.com/Grupa-WSPA-3/Projekt/issues/32) | [ ] wymaga konfiguracji w interfejsie GitHub Projects |
-| 18 | tag v0.5 na zatwierdzonym commicie M1 | Tags / Releases | [ ] tworzyć po przeglądzie, nie przed nim |
+| 18 | tag v0.5 na commicie z main oraz Release „M1 — specyfikacja wymagań” | Tags / Releases | [ ] utworzyć przed przeglądem M1; po utworzeniu nie przesuwać tagu |
 
 ## Warunki publikacji v0.5
 
-1. Zespół sprawdza dokumenty, identyfikatory FR/NFR/BR/US/P/ADR i linki.
-2. Co najmniej jedna osoba inna niż autor przeprowadza recenzję.
-3. GitHub Projects zawiera otwarte Issues z właścicielami, statusami i etapami M1–M3.
-4. Tag v0.5 wskazuje zatwierdzony commit M1 na main. Po utworzeniu tagu nie przesuwa się go; poprawki trafiają do kolejnej wersji.
+1. Przed przeglądem sprawdzić, czy wymagane artefakty M1 znajdują się w `main`, a identyfikatory i odnośniki są spójne.
+2. Utworzyć tag `v0.5` na aktualnym, sprawdzonym commicie z `main` **przed przeglądem M1**. Tag jest stałym punktem odniesienia i nie wolno go przesuwać ani nadpisywać.
+3. Opublikować Release z tagiem `v0.5`, tytułem **„M1 — specyfikacja wymagań”**, listą zawartości, znanymi brakami i linkiem do Issues `M1-poprawka`.
+4. Po przeglądzie każdą uwagę zapisać jako Issue `M1-poprawka` z właścicielem, priorytetem i kryterium zamknięcia. Poprawki wprowadzać nową gałęzią i PR-em do `main`; nie zmieniać tagu `v0.5`. Zmiany po tagu należą do kolejnej wersji.
 
 ## Ważne ograniczenia
 
