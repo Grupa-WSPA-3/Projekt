@@ -1,47 +1,33 @@
-# Model dziedzinowy SKW — szkic pojęciowy
+# Model dziedzinowy SKW
 
-**Status:** szkic wejściowy wynikający ze słownika 0.3 i wymagań 0.2; nie jest zatwierdzonym modelem klas ani schematem bazy danych.
+**Status:** model pojęciowy w wersji roboczej do przeglądu zespołu; nie jest schematem bazy danych ani zatwierdzonym modelem implementacyjnym.
+
+## Artefakty modelu
+
+| Plik | Zakres |
+|---|---|
+| [klasy.md](klasy.md) | tabela ponad 15 kandydatów na klasy, decyzje i uzasadnienia, diagram klas |
+| [stany.md](stany.md) | diagramy stanów Terminu konsultacji i Zapisu, tabela zdarzeń, strażników i mapowanie FR/BR |
+| [sekwencje.md](sekwencje.md) | dwa diagramy sekwencji dla różnych ról: zapis studenta i odwołanie terminu przez wykładowcę |
+| [operacje.md](operacje.md) | katalog operacji systemowych i kontrola pokrycia wszystkich PU |
 
 ## Główne pojęcia
 
-| Pojęcie | Znaczenie | Powiązanie |
-|---|---|---|
-| Konto użytkownika | osoba posiadająca dostęp do systemu | ma jedną podstawową rolę |
-| Rola | Student, Wykładowca albo Administrator | określa uprawnienia konta |
-| Termin konsultacji | przedział czasu udostępniony przez wykładowcę | ma właściciela, limit miejsc i status |
-| Zapis | powiązanie studenta z terminem | ma status Aktywny lub Anulowany |
-| Limit miejsc | maksymalna liczba aktywnych zapisów dla terminu | liczba aktywnych zapisów nie może go przekroczyć |
+| Pojęcie | Rola w modelu |
+|---|---|
+| Konto użytkownika | byt posiadający jedną podstawową rolę |
+| Termin konsultacji | termin prowadzony przez wykładowcę, z limitem i statusem |
+| Zapis | klasa asocjacyjna łącząca studenta z terminem |
+| Powiadomienie | trwała wiadomość w skrzynce aplikacji |
+| Rola i statusy | enumeracje / wartości atrybutów |
 
-## Relacje pojęciowe
+## Założenia i kwestie otwarte
 
-```mermaid
-erDiagram
-    ACCOUNT ||--|| ROLE : has_primary_role
-    ACCOUNT ||--o{ CONSULTATION_SLOT : lecturer_owns
-    ACCOUNT ||--o{ BOOKING : student_creates
-    CONSULTATION_SLOT ||--o{ BOOKING : contains
-    CONSULTATION_SLOT {
-        id slot_id
-        datetime starts_at
-        datetime ends_at
-        int capacity
-        string status
-    }
-    BOOKING {
-        id booking_id
-        datetime created_at
-        string status
-    }
-```
+- Student, Wykładowca i Administrator są rolami konta, a nie odrębnymi klasami.
+- Dostępność i liczba wolnych miejsc są wyliczane z limitu i aktywnych zapisów.
+- Powiadomienia z CR-01 są aplikacyjne; e-mail/SMS pozostają poza v1.
+- Atrybut pierwszeństwa 24 h i termin priorytetowy wymagają odpowiedzi Q-15 w sprawie terminu pełnego / nieopublikowanego.
+- Obowiązkowość powodu odwołania i możliwość odwołania na mniej niż 2 h przed terminem wymagają odpowiedzi Q-16.
+- Szczegóły zmiany: [CR-01 — analiza wpływu](https://github.com/Grupa-WSPA-3/Projekt/issues/45).
 
-## Zasady dziedzinowe
-
-- Każdy termin ma jednego wykładowcę-właściciela.
-- Każdy zapis dotyczy jednego studenta i jednego terminu.
-- Aktywny zapis zajmuje jedno miejsce; anulowany zapis go nie zajmuje.
-- Liczba aktywnych zapisów nie przekracza limitu terminu.
-- Student nie może anulować zapisu innej osoby.
-
-## Do dopracowania
-
-Potwierdzić liczbę ról na konto (Q-05 / BR-09), dostęp administratora do list zapisów (Q-06), retencję danych historycznych (Q-11) oraz statusy i przejścia terminów i zapisów. Pełny model klas należy przygotować na etapie poświęconym temu zagadnieniu.
+**Powiązane dokumenty:** [słownik](../02-slownik.md), [wymagania](../03-wymagania.md), [macierz śledzenia](../macierz-sledzenia.md), [C4 L1](../06-architektura/kontekst.md), [C4 L2](../06-architektura/kontenery.md).
