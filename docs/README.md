@@ -12,7 +12,7 @@ Dokumentacja opisuje zakres, wymagania, procesy biznesowe, model architektury og
 | [macierz-sledzenia.md](macierz-sledzenia.md) | powiązania N → FR → US → priorytet → proces |
 | [backlog-m1-m3.md](backlog-m1-m3.md) | widoki tabelaryczne M1–M3, Issues i zależności |
 | [checklista-m1-v0.5.md](checklista-m1-v0.5.md) | kontrola pakietu M1 i czynności wymagające potwierdzenia |
-| [12-otwarte-kwestie.md](12-otwarte-kwestie.md) | pytania Q-01…Q-14, właściciele, status i Issues |
+| [12-otwarte-kwestie.md](12-otwarte-kwestie.md) | pytania Q-01…Q-16, właściciele, status i Issues |
 | [13-ryzyka.md](13-ryzyka.md) | rejestr ryzyk z P×S, przyczyną, właścicielem i reakcją |
 | [CHANGELOG.md](../CHANGELOG.md) | historia zmian CR-01 i wersji pakietu |
 
