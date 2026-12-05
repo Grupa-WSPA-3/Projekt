@@ -99,4 +99,4 @@ Powiadomienia są zapisywane wewnątrz aplikacji w tej samej operacji biznesowej
 - C4 L1: [kontekst SKW](../06-architektura/kontekst.md)
 - C4 L2: [kontenery SKW](../06-architektura/kontenery.md)
 - Wymagania: [FR / BR](../03-wymagania.md)
-- Zmiana: [CR-01 — analiza wpływu](../spotkania/CR-01-analiza-wplywu.md)
+- Zmiana: [CR-01 — analiza wpływu](https://github.com/Grupa-WSPA-3/Projekt/issues/45)
