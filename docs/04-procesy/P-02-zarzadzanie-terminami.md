@@ -20,7 +20,7 @@ Umożliwić wykładowcy publikowanie i utrzymywanie własnych terminów oraz prz
 |---|---|---|---|---|
 | P-02.1 | Wykładowca | użytkownika | rozpoczyna zarządzanie własnymi terminami | FR-01 |
 | P-02.2 | System SKW | usługi | weryfikuje rolę Wykładowca i własność wybranego terminu | FR-02, BR-04 |
-| P-02.3 | Wykładowca | użytkownika | wybiera utworzenie, edycję, anulowanie albo przegląd listy zapisów | FR-11, FR-12, FR-13, FR-14 |
+| P-02.3 | Wykładowca | użytkownika | wybiera utworzenie, edycję albo przegląd listy zapisów; anulowanie terminu uruchamia proces P-04 | FR-11, FR-12, FR-13, FR-14 |
 | P-02.4 | Wykładowca | użytkownika | podaje dane nowego terminu lub zakres zmian | FR-11, FR-12, BR-01 |
 | P-02.5 | System SKW | usługi | waliduje datę, czas, status oraz właściciela terminu | FR-02, FR-11, FR-12, BR-01, BR-04 |
 | P-02.6 | System SKW | usługi | sprawdza aktywne zapisy przed edycją daty/godziny albo anulowaniem terminu | FR-12, FR-14, BR-05, BR-06 |
@@ -56,3 +56,7 @@ Umożliwić wykładowcy publikowanie i utrzymywanie własnych terminów oraz prz
 - Obowiązkowe dane terminu / miejsce / forma — Q-13 i Q-07.
 - Wgląd administratora do list zapisów — Q-06.
 - Retencja danych historycznych — Q-11.
+
+## Powiązanie z P-04
+
+Anulowanie własnego terminu jest osobnym procesem szczegółowym P-04. P-02 zachowuje punkt wejścia zarządzania terminami, natomiast aktualizacja statusów zapisów, powiadomienia i 24-godzinne pierwszeństwo są opisane wyłącznie w P-04.
