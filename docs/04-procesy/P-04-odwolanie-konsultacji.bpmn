@@ -26,6 +26,7 @@
         <bpmn:flowNodeRef>Task_UstawPriorytet</bpmn:flowNodeRef>
         <bpmn:flowNodeRef>Task_BrakTerminu</bpmn:flowNodeRef>
         <bpmn:flowNodeRef>Task_UtworzPowiadomienia</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Task_UtworzPowiadomieniaBezPriorytetu</bpmn:flowNodeRef>
         <bpmn:flowNodeRef>Gateway_Rownolegle</bpmn:flowNodeRef>
         <bpmn:flowNodeRef>Timer_24h</bpmn:flowNodeRef>
         <bpmn:flowNodeRef>Task_WygasPriorytet</bpmn:flowNodeRef>
@@ -34,6 +35,8 @@
       <bpmn:lane id="Lane_Student" name="Student">
         <bpmn:flowNodeRef>Task_WyswietlPowiadomienie</bpmn:flowNodeRef>
         <bpmn:flowNodeRef>End_StudentPoinformowany</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Task_WyswietlPowiadomienieBezPriorytetu</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>End_StudentPoinformowanyBezPriorytetu</bpmn:flowNodeRef>
       </bpmn:lane>
     </bpmn:laneSet>
 
@@ -55,12 +58,17 @@
     <bpmn:serviceTask id="Task_UstawPriorytet" name="Zapisz termin priorytetowy i datę: teraz + 24 h">
       <bpmn:multiInstanceLoopCharacteristics isSequential="false"/>
     </bpmn:serviceTask>
-    <bpmn:serviceTask id="Task_BrakTerminu" name="Nie wskazuj terminu; pozostaw Q-15 otwarte"/>
-    <bpmn:serviceTask id="Task_UtworzPowiadomienia" name="Utwórz powiadomienie w skrzynce aplikacji">
+    <bpmn:serviceTask id="Task_BrakTerminu" name="Nie przyznawaj pierwszeństwa; pozostaw Q-15 otwarte"/>
+    <bpmn:serviceTask id="Task_UtworzPowiadomienia" name="Utwórz powiadomienie i pierwszeństwo w skrzynce aplikacji">
       <bpmn:multiInstanceLoopCharacteristics isSequential="false"/>
     </bpmn:serviceTask>
-    <bpmn:parallelGateway id="Gateway_Rownolegle" name="Powiadomienie zapisane"/>
+    <bpmn:serviceTask id="Task_UtworzPowiadomieniaBezPriorytetu" name="Utwórz powiadomienie bez pierwszeństwa">
+      <bpmn:multiInstanceLoopCharacteristics isSequential="false"/>
+    </bpmn:serviceTask>
+    <bpmn:parallelGateway id="Gateway_Rownolegle" name="Uruchom powiadomienie i timer 24 h"/>
     <bpmn:userTask id="Task_WyswietlPowiadomienie" name="Wyświetl informację o odwołaniu i pierwszeństwie"/>
+    <bpmn:userTask id="Task_WyswietlPowiadomienieBezPriorytetu" name="Wyświetl informację o odwołaniu bez pierwszeństwa"/>
+    <bpmn:endEvent id="End_StudentPoinformowanyBezPriorytetu" name="Student poinformowany — bez terminu priorytetowego"/>
     <bpmn:endEvent id="End_StudentPoinformowany" name="Student poinformowany"/>
     <bpmn:intermediateCatchEvent id="Timer_24h" name="Upłynęło 24 h">
       <bpmn:timerEventDefinition id="TimerDefinition_24h">
@@ -96,13 +104,15 @@
     <bpmn:sequenceFlow id="F14" name="NIE" sourceRef="Gateway_TerminDocelowy" targetRef="Task_BrakTerminu">
       <bpmn:conditionExpression xsi:type="bpmn:tFormalExpression">${targetSlotFound == false}</bpmn:conditionExpression>
     </bpmn:sequenceFlow>
-    <bpmn:sequenceFlow id="F15" sourceRef="Task_UstawPriorytet" targetRef="Task_UtworzPowiadomienia"/>
-    <bpmn:sequenceFlow id="F16" sourceRef="Task_BrakTerminu" targetRef="Task_UtworzPowiadomienia"/>
-    <bpmn:sequenceFlow id="F17" sourceRef="Task_UtworzPowiadomienia" targetRef="Gateway_Rownolegle"/>
-    <bpmn:sequenceFlow id="F18" sourceRef="Gateway_Rownolegle" targetRef="Task_WyswietlPowiadomienie"/>
-    <bpmn:sequenceFlow id="F19" sourceRef="Task_WyswietlPowiadomienie" targetRef="End_StudentPoinformowany"/>
-    <bpmn:sequenceFlow id="F20" sourceRef="Gateway_Rownolegle" targetRef="Timer_24h"/>
-    <bpmn:sequenceFlow id="F21" sourceRef="Timer_24h" targetRef="Task_WygasPriorytet"/>
-    <bpmn:sequenceFlow id="F22" sourceRef="Task_WygasPriorytet" targetRef="End_PriorytetWygasl"/>
-  </bpmn:process>
+    <bpmn:sequenceFlow id="F15" sourceRef="Task_UstawPriorytet" targetRef="Gateway_Rownolegle"/>
+    <bpmn:sequenceFlow id="F16" sourceRef="Gateway_Rownolegle" targetRef="Task_UtworzPowiadomienia"/>
+    <bpmn:sequenceFlow id="F17" sourceRef="Task_UtworzPowiadomienia" targetRef="Task_WyswietlPowiadomienie"/>
+    <bpmn:sequenceFlow id="F18" sourceRef="Task_WyswietlPowiadomienie" targetRef="End_StudentPoinformowany"/>
+    <bpmn:sequenceFlow id="F19" sourceRef="Gateway_Rownolegle" targetRef="Timer_24h"/>
+    <bpmn:sequenceFlow id="F20" sourceRef="Timer_24h" targetRef="Task_WygasPriorytet"/>
+    <bpmn:sequenceFlow id="F21" sourceRef="Task_WygasPriorytet" targetRef="End_PriorytetWygasl"/>
+    <bpmn:sequenceFlow id="F22" sourceRef="Task_BrakTerminu" targetRef="Task_UtworzPowiadomieniaBezPriorytetu"/>
+    <bpmn:sequenceFlow id="F23" sourceRef="Task_UtworzPowiadomieniaBezPriorytetu" targetRef="Task_WyswietlPowiadomienieBezPriorytetu"/>
+    <bpmn:sequenceFlow id="F24" sourceRef="Task_WyswietlPowiadomienieBezPriorytetu" targetRef="End_StudentPoinformowanyBezPriorytetu"/>
+    </bpmn:process>
 </bpmn:definitions>
