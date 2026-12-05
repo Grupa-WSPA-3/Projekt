@@ -13,7 +13,8 @@ Dokumentacja opisuje zakres, wymagania, procesy biznesowe, model architektury og
 | [backlog-m1-m3.md](backlog-m1-m3.md) | widoki tabelaryczne M1–M3, Issues i zależności |
 | [checklista-m1-v0.5.md](checklista-m1-v0.5.md) | kontrola pakietu M1 i czynności wymagające potwierdzenia |
 | [12-otwarte-kwestie.md](12-otwarte-kwestie.md) | pytania Q-01…Q-14, właściciele, status i Issues |
-| [13-ryzyka.md](13-ryzyka.md) | rejestr ryzyk z P×S, przyczyną, właścicielem i reakcją |\n| [CHANGELOG.md](../CHANGELOG.md) | historia zmian CR-01 i wersji pakietu |
+| [13-ryzyka.md](13-ryzyka.md) | rejestr ryzyk z P×S, przyczyną, właścicielem i reakcją |
+| [CHANGELOG.md](../CHANGELOG.md) | historia zmian CR-01 i wersji pakietu |
 
 ## Procesy — 04-procesy/
 
@@ -22,7 +23,8 @@ Dokumentacja opisuje zakres, wymagania, procesy biznesowe, model architektury og
 - P-00: [BPMN](04-procesy/P-00-rezerwacja-as-is.bpmn) i [SVG](04-procesy/P-00-rezerwacja-as-is.svg);
 - P-01: [opis](04-procesy/P-01-rezerwacja-konsultacji.md), [BPMN](04-procesy/P-01-rezerwacja-konsultacji.bpmn), [SVG](04-procesy/P-01-rezerwacja-konsultacji.svg);
 - P-02: [opis](04-procesy/P-02-zarzadzanie-terminami.md), [BPMN](04-procesy/P-02-zarzadzanie-terminami.bpmn), [SVG](04-procesy/P-02-zarzadzanie-terminami.svg);
-- P-03: [opis](04-procesy/P-03-anulowanie-zapisu.md), [BPMN](04-procesy/P-03-anulowanie-zapisu.bpmn), [SVG](04-procesy/P-03-anulowanie-zapisu.svg);\n- P-04: [opis](04-procesy/P-04-odwolanie-konsultacji.md), [BPMN](04-procesy/P-04-odwolanie-konsultacji.bpmn), [SVG](04-procesy/P-04-odwolanie-konsultacji.svg).
+- P-03: [opis](04-procesy/P-03-anulowanie-zapisu.md), [BPMN](04-procesy/P-03-anulowanie-zapisu.bpmn), [SVG](04-procesy/P-03-anulowanie-zapisu.svg);
+- P-04: [opis](04-procesy/P-04-odwolanie-konsultacji.md), [BPMN](04-procesy/P-04-odwolanie-konsultacji.bpmn), [SVG](04-procesy/P-04-odwolanie-konsultacji.svg).
 
 ## Przypadki użycia
 
@@ -40,7 +42,8 @@ Dokumentacja opisuje zakres, wymagania, procesy biznesowe, model architektury og
 
 - [ADR-001-narzedzia.md](adr/ADR-001-narzedzia.md) — narzędzia pracy projektowej;
 - [ADR-002-styl-architektury.md](adr/ADR-002-styl-architektury.md) — modularny monolit;
-- [ADR-003-rdzen-skw-make.md](adr/ADR-003-rdzen-skw-make.md) — własny rdzeń domenowy SKW;\n- [ADR-004-powiadomienia-i-pierwszenstwo.md](adr/ADR-004-powiadomienia-i-pierwszenstwo.md) — model powiadomień i kontrola okna 24 h.
+- [ADR-003-rdzen-skw-make.md](adr/ADR-003-rdzen-skw-make.md) — własny rdzeń domenowy SKW;
+- [ADR-004-powiadomienia-i-pierwszenstwo.md](adr/ADR-004-powiadomienia-i-pierwszenstwo.md) — model powiadomień i kontrola okna 24 h.
 
 ## Pozostałe obszary
 
@@ -65,4 +68,9 @@ Dokumentacja opisuje zakres, wymagania, procesy biznesowe, model architektury og
 3. Hipotezy zespołu są odróżniane od ustaleń potwierdzonych.
 4. Diagram BPMN i eksport SVG muszą przedstawiać tę samą wersję procesu.
 5. Zmiana wymagania lub procesu wymaga aktualizacji macierzy śledzenia.
-\n## Zmiana CR-01\n\n- [Analiza wpływu CR-01](spotkania/CR-01-analiza-wplywu.md)\n- [Issue CR-01 #45](https://github.com/Grupa-WSPA-3/Projekt/issues/45)\n- [Q-15 #46](https://github.com/Grupa-WSPA-3/Projekt/issues/46) oraz [Q-16 #47](https://github.com/Grupa-WSPA-3/Projekt/issues/47)\n
+
+## Zmiana CR-01
+
+- [Analiza wpływu CR-01](spotkania/CR-01-analiza-wplywu.md)
+- [Issue CR-01 #45](https://github.com/Grupa-WSPA-3/Projekt/issues/45)
+- [Q-15 #46](https://github.com/Grupa-WSPA-3/Projekt/issues/46) oraz [Q-16 #47](https://github.com/Grupa-WSPA-3/Projekt/issues/47)
