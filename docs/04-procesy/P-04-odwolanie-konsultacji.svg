@@ -71,14 +71,17 @@
 <text class="txt" x="1110" y="536"><tspan x="1110">Ustaw cel i koniec</tspan><tspan x="1110" dy="20">pierwszeństwa: +24 h</tspan></text>
 <path class="flow" d="M1300 510 V475 H1110 V505" marker-end="url(#arrow)"/>
 <text class="small" x="1280" y="465">TAK</text>
-<path class="flow" d="M1300 580 V640 H1110 V585" marker-end="url(#arrow)"/>
-<text class="small" x="1275" y="630">NIE — Q-15</text>
-<path class="flow" d="M1000 545 H960 V675 H1000" marker-end="url(#arrow)"/>
+<rect class="task" x="1510" y="505" width="245" height="80" rx="12"/>
+<text class="txt" x="1632" y="537"><tspan x="1632">Nie przyznawaj</tspan><tspan x="1632" dy="20">pierwszeństwa jeszcze</tspan></text>
+<path class="flow" d="M1632 585 V620 H1250 V650" marker-end="url(#arrow)"/>
+<path class="flow" d="M1335 545 H1490 V545 H1510" marker-end="url(#arrow)"/>
+<text class="small" x="1415" y="532">NIE — Q-15</text>
+<path class="flow" d="M1110 585 V650" marker-end="url(#arrow)"/>
 <rect class="task" x="1000" y="650" width="250" height="65" rx="12"/>
-<text class="txt" x="1125" y="677"><tspan x="1125">Zapisz powiadomienie</tspan><tspan x="1125" dy="19">w skrzynce aplikacji</tspan></text>
+<text class="txt" x="1125" y="677"><tspan x="1125">Zapisz powiadomienia</tspan><tspan x="1125" dy="19">w skrzynce aplikacji</tspan></text>
 
 <!-- 24h process -->
-<path class="flowdash" d="M1250 683 H1310" marker-end="url(#arrowPurple)"/>
+<path class="flowdash" d="M1220 545 H1290 V683 H1310" marker-end="url(#arrowPurple)"/>
 <circle class="timer" cx="1350" cy="683" r="32"/>
 <path class="flowdash" d="M1350 667 V683 L1364 693"/>
 <text class="small" x="1350" y="730">24 godziny</text>
