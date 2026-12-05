@@ -29,3 +29,5 @@
 - P-02 zakłada, że wykładowca nie może zmienić daty/godziny terminu z aktywnymi zapisami w pierwszej wersji.
 - P-03 zakłada, że student może anulować własny aktywny zapis; termin graniczny anulowania pozostaje pytaniem Q-03.
 - Nie modelowano zewnętrznej poczty, SSO ani planu zajęć, ponieważ są poza zakresem v1.
+
+- P-04: [opis](P-04-odwolanie-konsultacji.md), [BPMN](P-04-odwolanie-konsultacji.bpmn), [SVG](P-04-odwolanie-konsultacji.svg) — odwołanie terminu, statusy zapisów, powiadomienia i 24-godzinne pierwszeństwo (CR-01).

@@ -1,7 +1,7 @@
 # SKW — System obsługi konsultacji wykładowców
 
 **Przedmiot:** Projekt zespołowy systemu informatycznego cz. 1  
-**Stan dokumentacji:** pakiet M1 / 0.5 — przygotowany do wspólnego przeglądu zespołu  
+**Stan dokumentacji:** pakiet M1 / 0.5 — baza przeglądowa; CR-01 (M2) w przygotowaniu w osobnej gałęzi  
 **Wersje szczegółowe artefaktów:** karta 0.3, słownik 0.3, wymagania 0.2; pakiet M1 grupuje je pod wspólną wersją przeglądową 0.5.
 
 ## Cel projektu
@@ -33,20 +33,27 @@ SKW ma uporządkować zapisy na konsultacje wykładowców w jednym miejscu. Stud
 | ADR-001 — narzędzia | [docs/adr/ADR-001-narzedzia.md](docs/adr/ADR-001-narzedzia.md) |
 | ADR-002 — modularny monolit | [docs/adr/ADR-002-styl-architektury.md](docs/adr/ADR-002-styl-architektury.md) |
 | ADR-003 — rdzeń SKW MAKE | [docs/adr/ADR-003-rdzen-skw-make.md](docs/adr/ADR-003-rdzen-skw-make.md) |
+| ADR-004 — powiadomienia i pierwszeństwo (propozycja) | [docs/adr/ADR-004-powiadomienia-i-pierwszenstwo.md](docs/adr/ADR-004-powiadomienia-i-pierwszenstwo.md) |
+| Model dziedzinowy | [docs/07-model-dziedzinowy/README.md](docs/07-model-dziedzinowy/README.md) |
+| Analiza wpływu CR-01 | [docs/spotkania/CR-01-analiza-wplywu.md](docs/spotkania/CR-01-analiza-wplywu.md) |
+| Nowy proces P-04 | [docs/04-procesy/P-04-odwolanie-konsultacji.md](docs/04-procesy/P-04-odwolanie-konsultacji.md) |
+| Nowy przypadek UC-08 | [docs/05-przypadki-uzycia/UC-08-odwolaj-termin.md](docs/05-przypadki-uzycia/UC-08-odwolaj-termin.md) |
+| CHANGELOG | [CHANGELOG.md](CHANGELOG.md) |
+| Checklista zajęć 8–9 | [docs/checklista-zajecia-8-9.md](docs/checklista-zajecia-8-9.md) |
 | Backlog M1–M3 | [docs/backlog-m1-m3.md](docs/backlog-m1-m3.md) |
 | Checklista M1 / v0.5 | [docs/checklista-m1-v0.5.md](docs/checklista-m1-v0.5.md) |
 | Otwarte kwestie Q-01…Q-14 | [docs/12-otwarte-kwestie.md](docs/12-otwarte-kwestie.md) |
 | Rejestr ryzyk R-01…R-12 | [docs/13-ryzyka.md](docs/13-ryzyka.md) |
 
-## Stan pakietu M1
+## Stan pakietu M1 i CR-01
 
 - wymagania: 10 potrzeb, 18 FR (10 Must / 8 Should), 8 mierzalnych NFR i 10 BR;
 - historyjki: US-01…US-07, wraz z kryteriami GWT dla wymagań Must;
-- procesy: P-00 AS-IS oraz P-01, P-02, P-03 TO-BE; każdy ma opis, źródło BPMN i eksport SVG;
+- procesy: P-00 AS-IS oraz P-01, P-02, P-03 TO-BE; CR-01 dodaje P-04 w oddzielnej zmianie;
 - macierz śledzenia: potrzeba → wymaganie → historyjka → priorytet → proces;
 - architektura: C4 L1 i L2, wpływ NFR, make-or-buy, ADR-002 i ADR-003;
 - ryzyka: 12 pozycji z przyczyną, właścicielem, P×S, reakcją, statusem i powiązanymi Issues;
-- przypadki użycia: aktor → US → kandydaci UC;
+- przypadki użycia: aktor → US → kandydaci UC; CR-01 dodaje UC-08 i scenariusz pierwszeństwa w UC-03;
 - szablony Issue i PR znajdują się w .github/.
 
 ## Ważne granice v1
@@ -69,3 +76,7 @@ Pakiet 0.5 jest przygotowany do przeglądu zespołu. Propozycje ADR-002 i ADR-00
 ## Indeks dokumentacji
 
 Pełny indeks: [docs/README.md](docs/README.md)
+
+## Status CR-01 — stan roboczy
+
+Karta zmiany Temat 4 jest przeanalizowana; Issue #45, Q-15 #46 i Q-16 #47 istnieją. Zmiana jest przygotowywana w gałęzi i nie jest jeszcze zatwierdzona ani scalona. Powiadomienia aplikacyjne nie oznaczają integracji e-mail/SMS. Etykieta `zmiana` i milestone M2 wymagają ręcznego utworzenia w GitHub.

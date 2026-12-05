@@ -1,0 +1,118 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<bpmn:definitions xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+  xmlns:bpmn="http://www.omg.org/spec/BPMN/20100524/MODEL"
+  xmlns:bpmndi="http://www.omg.org/spec/BPMN/20100524/DI"
+  xmlns:dc="http://www.omg.org/spec/DD/20100524/DC"
+  xmlns:di="http://www.omg.org/spec/DD/20100524/DI"
+  id="Definitions_P04" targetNamespace="https://github.com/Grupa-WSPA-3/Projekt/SKW">
+  <bpmn:process id="P04_OdwolanieKonsultacji" name="P-04 — Odwołanie konsultacji" isExecutable="false">
+    <bpmn:laneSet id="LaneSet_P04">
+      <bpmn:lane id="Lane_Wykladowca" name="Wykładowca">
+        <bpmn:flowNodeRef>Start_Odwolanie</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Task_WybierzTermin</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Task_Powod</bpmn:flowNodeRef>
+      </bpmn:lane>
+      <bpmn:lane id="Lane_System" name="System SKW">
+        <bpmn:flowNodeRef>Task_Weryfikuj</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Gateway_Wlasciciel</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>End_Odmowa</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Task_OdwolajTermin</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Task_PobierzZapisy</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Gateway_AktywneZapisy</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>End_BrakZapisow</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Task_AnulujZapisy</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Task_ZnajdzTermin</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Gateway_TerminDocelowy</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Task_UstawPriorytet</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Task_BrakTerminu</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Task_UtworzPowiadomienia</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Task_UtworzPowiadomieniaBezPriorytetu</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Gateway_Rownolegle</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Timer_24h</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Task_WygasPriorytet</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>End_PriorytetWygasl</bpmn:flowNodeRef>
+      </bpmn:lane>
+      <bpmn:lane id="Lane_Student" name="Student">
+        <bpmn:flowNodeRef>Task_WyswietlPowiadomienie</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>End_StudentPoinformowany</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Task_WyswietlPowiadomienieBezPriorytetu</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>End_StudentPoinformowanyBezPriorytetu</bpmn:flowNodeRef>
+      </bpmn:lane>
+    </bpmn:laneSet>
+
+    <bpmn:startEvent id="Start_Odwolanie" name="Potrzeba odwołania terminu"/>
+    <bpmn:userTask id="Task_WybierzTermin" name="Wybierz własny aktywny termin"/>
+    <bpmn:serviceTask id="Task_Weryfikuj" name="Sprawdź rolę, właściciela i status terminu"/>
+    <bpmn:exclusiveGateway id="Gateway_Wlasciciel" name="Właściciel i termin aktywny?"/>
+    <bpmn:endEvent id="End_Odmowa" name="Odmowa bez zmiany danych"/>
+    <bpmn:userTask id="Task_Powod" name="Podaj opcjonalny powód i potwierdź"/>
+    <bpmn:serviceTask id="Task_OdwolajTermin" name="Ustaw status terminu: Odwołany"/>
+    <bpmn:serviceTask id="Task_PobierzZapisy" name="Pobierz aktywne zapisy terminu"/>
+    <bpmn:exclusiveGateway id="Gateway_AktywneZapisy" name="Są aktywne zapisy?"/>
+    <bpmn:endEvent id="End_BrakZapisow" name="Termin odwołany — brak zapisanych studentów"/>
+    <bpmn:serviceTask id="Task_AnulujZapisy" name="Oznacz zapisy: Anulowany przez prowadzącego">
+      <bpmn:multiInstanceLoopCharacteristics isSequential="false"/>
+    </bpmn:serviceTask>
+    <bpmn:serviceTask id="Task_ZnajdzTermin" name="Znajdź kolejny termin tego samego wykładowcy"/>
+    <bpmn:exclusiveGateway id="Gateway_TerminDocelowy" name="Można wskazać termin priorytetowy?"/>
+    <bpmn:serviceTask id="Task_UstawPriorytet" name="Zapisz termin priorytetowy i datę: teraz + 24 h">
+      <bpmn:multiInstanceLoopCharacteristics isSequential="false"/>
+    </bpmn:serviceTask>
+    <bpmn:serviceTask id="Task_BrakTerminu" name="Nie przyznawaj pierwszeństwa; pozostaw Q-15 otwarte"/>
+    <bpmn:serviceTask id="Task_UtworzPowiadomienia" name="Utwórz powiadomienie i pierwszeństwo w skrzynce aplikacji">
+      <bpmn:multiInstanceLoopCharacteristics isSequential="false"/>
+    </bpmn:serviceTask>
+    <bpmn:serviceTask id="Task_UtworzPowiadomieniaBezPriorytetu" name="Utwórz powiadomienie bez pierwszeństwa">
+      <bpmn:multiInstanceLoopCharacteristics isSequential="false"/>
+    </bpmn:serviceTask>
+    <bpmn:parallelGateway id="Gateway_Rownolegle" name="Uruchom powiadomienie i timer 24 h"/>
+    <bpmn:userTask id="Task_WyswietlPowiadomienie" name="Wyświetl informację o odwołaniu i pierwszeństwie"/>
+    <bpmn:userTask id="Task_WyswietlPowiadomienieBezPriorytetu" name="Wyświetl informację o odwołaniu bez pierwszeństwa"/>
+    <bpmn:endEvent id="End_StudentPoinformowanyBezPriorytetu" name="Student poinformowany — bez terminu priorytetowego"/>
+    <bpmn:endEvent id="End_StudentPoinformowany" name="Student poinformowany"/>
+    <bpmn:intermediateCatchEvent id="Timer_24h" name="Upłynęło 24 h">
+      <bpmn:timerEventDefinition id="TimerDefinition_24h">
+        <bpmn:timeDuration xsi:type="bpmn:tFormalExpression">PT24H</bpmn:timeDuration>
+      </bpmn:timerEventDefinition>
+    </bpmn:intermediateCatchEvent>
+    <bpmn:serviceTask id="Task_WygasPriorytet" name="Przestań honorować pierwszeństwo po dacie granicznej"/>
+    <bpmn:endEvent id="End_PriorytetWygasl" name="Okno pierwszeństwa zakończone"/>
+
+    <bpmn:sequenceFlow id="F01" sourceRef="Start_Odwolanie" targetRef="Task_WybierzTermin"/>
+    <bpmn:sequenceFlow id="F02" sourceRef="Task_WybierzTermin" targetRef="Task_Weryfikuj"/>
+    <bpmn:sequenceFlow id="F03" sourceRef="Task_Weryfikuj" targetRef="Gateway_Wlasciciel"/>
+    <bpmn:sequenceFlow id="F04" name="NIE" sourceRef="Gateway_Wlasciciel" targetRef="End_Odmowa">
+      <bpmn:conditionExpression xsi:type="bpmn:tFormalExpression">${ownerAndActive == false}</bpmn:conditionExpression>
+    </bpmn:sequenceFlow>
+    <bpmn:sequenceFlow id="F05" name="TAK" sourceRef="Gateway_Wlasciciel" targetRef="Task_Powod">
+      <bpmn:conditionExpression xsi:type="bpmn:tFormalExpression">${ownerAndActive == true}</bpmn:conditionExpression>
+    </bpmn:sequenceFlow>
+    <bpmn:sequenceFlow id="F06" sourceRef="Task_Powod" targetRef="Task_OdwolajTermin"/>
+    <bpmn:sequenceFlow id="F07" sourceRef="Task_OdwolajTermin" targetRef="Task_PobierzZapisy"/>
+    <bpmn:sequenceFlow id="F08" sourceRef="Task_PobierzZapisy" targetRef="Gateway_AktywneZapisy"/>
+    <bpmn:sequenceFlow id="F09" name="NIE" sourceRef="Gateway_AktywneZapisy" targetRef="End_BrakZapisow">
+      <bpmn:conditionExpression xsi:type="bpmn:tFormalExpression">${hasActiveBookings == false}</bpmn:conditionExpression>
+    </bpmn:sequenceFlow>
+    <bpmn:sequenceFlow id="F10" name="TAK" sourceRef="Gateway_AktywneZapisy" targetRef="Task_AnulujZapisy">
+      <bpmn:conditionExpression xsi:type="bpmn:tFormalExpression">${hasActiveBookings == true}</bpmn:conditionExpression>
+    </bpmn:sequenceFlow>
+    <bpmn:sequenceFlow id="F11" sourceRef="Task_AnulujZapisy" targetRef="Task_ZnajdzTermin"/>
+    <bpmn:sequenceFlow id="F12" sourceRef="Task_ZnajdzTermin" targetRef="Gateway_TerminDocelowy"/>
+    <bpmn:sequenceFlow id="F13" name="TAK" sourceRef="Gateway_TerminDocelowy" targetRef="Task_UstawPriorytet">
+      <bpmn:conditionExpression xsi:type="bpmn:tFormalExpression">${targetSlotFound == true}</bpmn:conditionExpression>
+    </bpmn:sequenceFlow>
+    <bpmn:sequenceFlow id="F14" name="NIE" sourceRef="Gateway_TerminDocelowy" targetRef="Task_BrakTerminu">
+      <bpmn:conditionExpression xsi:type="bpmn:tFormalExpression">${targetSlotFound == false}</bpmn:conditionExpression>
+    </bpmn:sequenceFlow>
+    <bpmn:sequenceFlow id="F15" sourceRef="Task_UstawPriorytet" targetRef="Gateway_Rownolegle"/>
+    <bpmn:sequenceFlow id="F16" sourceRef="Gateway_Rownolegle" targetRef="Task_UtworzPowiadomienia"/>
+    <bpmn:sequenceFlow id="F17" sourceRef="Task_UtworzPowiadomienia" targetRef="Task_WyswietlPowiadomienie"/>
+    <bpmn:sequenceFlow id="F18" sourceRef="Task_WyswietlPowiadomienie" targetRef="End_StudentPoinformowany"/>
+    <bpmn:sequenceFlow id="F19" sourceRef="Gateway_Rownolegle" targetRef="Timer_24h"/>
+    <bpmn:sequenceFlow id="F20" sourceRef="Timer_24h" targetRef="Task_WygasPriorytet"/>
+    <bpmn:sequenceFlow id="F21" sourceRef="Task_WygasPriorytet" targetRef="End_PriorytetWygasl"/>
+    <bpmn:sequenceFlow id="F22" sourceRef="Task_BrakTerminu" targetRef="Task_UtworzPowiadomieniaBezPriorytetu"/>
+    <bpmn:sequenceFlow id="F23" sourceRef="Task_UtworzPowiadomieniaBezPriorytetu" targetRef="Task_WyswietlPowiadomienieBezPriorytetu"/>
+    <bpmn:sequenceFlow id="F24" sourceRef="Task_WyswietlPowiadomienieBezPriorytetu" targetRef="End_StudentPoinformowanyBezPriorytetu"/>
+    </bpmn:process>
+</bpmn:definitions>

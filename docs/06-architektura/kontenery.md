@@ -10,9 +10,9 @@ flowchart TB
     W(["Wykładowca [osoba]"])
     A(["Administrator [osoba]"])
     subgraph SKW["System obsługi konsultacji wykładowców — SKW"]
-        SPA["Aplikacja webowa SPA<br/>[HTML5, CSS3, JavaScript; framework do decyzji]<br/>interfejs responsywny"]
-        API["Backend API<br/>[REST/JSON; modularny monolit]<br/>reguły, uprawnienia, procesy"]
-        DB[("Relacyjna baza danych<br/>[SQL; PostgreSQL — kandydat]<br/>terminy i zapisy")]
+        SPA["Aplikacja webowa SPA<br/>[HTML5, CSS3, JavaScript; framework do decyzji]<br/>interfejs responsywny, skrzynka powiadomień i oznaczenie terminu priorytetowego"]
+        API["Backend API<br/>[REST/JSON; modularny monolit]<br/>reguły, uprawnienia, procesy, powiadomienia i kontrola pierwszeństwa 24 h"]
+        DB[("Relacyjna baza danych<br/>[SQL; PostgreSQL — kandydat]<br/>terminy, zapisy, powiadomienia i daty graniczne pierwszeństwa")]
     end
     S -->|"korzysta z interfejsu [HTTPS]"| SPA
     W -->|"korzysta z interfejsu [HTTPS]"| SPA
@@ -25,16 +25,16 @@ flowchart TB
 
 | Kontener | Technologia / protokół | Odpowiedzialność | Wymagania |
 |---|---|---|---|
-| Aplikacja webowa (SPA) | HTML5, CSS3, JavaScript; framework do decyzji w sem. 2; HTTPS | widoki trzech ról, lista terminów, filtry, formularze, statusy, responsywność | FR-03…FR-07, FR-10…FR-17; NFR-03, NFR-04, NFR-08 |
-| Backend API | REST/JSON po HTTPS; modularny monolit; język/framework do decyzji | role i własność zasobów, reguły BR, dostępność, atomowy zapis/anulowanie, zarządzanie terminami | FR-01…FR-18; BR-01…BR-10; NFR-01, NFR-02, NFR-05…NFR-07 |
-| Relacyjna baza danych | SQL; PostgreSQL — kandydat; środowisko do potwierdzenia | konta/role, terminy, limity, zapisy, statusy, transakcje i integralność | FR-07…FR-16; BR-02…BR-10; NFR-02, NFR-05…NFR-07 |
+| Aplikacja webowa (SPA) | HTML5, CSS3, JavaScript; framework do decyzji w sem. 2; HTTPS | widoki trzech ról, lista terminów, filtry, formularze, statusy, skrzynka powiadomień i oznaczenie pierwszeństwa, responsywność | FR-03…FR-07, FR-10…FR-20; NFR-03, NFR-04, NFR-08 |
+| Backend API | REST/JSON po HTTPS; modularny monolit; język/framework do decyzji | role i własność zasobów, reguły BR, dostępność, atomowy zapis/anulowanie, zarządzanie terminami, tworzenie powiadomień i sprawdzanie daty pierwszeństwa | FR-01…FR-20; BR-01…BR-11; NFR-01, NFR-02, NFR-05…NFR-07 |
+| Relacyjna baza danych | SQL; PostgreSQL — kandydat; środowisko do potwierdzenia | konta/role, terminy, limity, zapisy i ich daty pierwszeństwa, powiadomienia aplikacyjne, statusy, transakcje i integralność | FR-07…FR-20; BR-02…BR-11; NFR-02, NFR-05…NFR-07 |
 
 ## Relacje
 
 | Nadawca | Odbiorca | Czynność i protokół | Uwagi |
 |---|---|---|---|
 | Przeglądarka | SPA | pobiera i wyświetla aplikację [HTTPS] | funkcje zależne od roli |
-| SPA | Backend API | wysyła żądania / odbiera odpowiedzi [HTTPS, REST/JSON] | filtry, dane terminu, zapis i anulowanie |
+| SPA | Backend API | wysyła żądania / odbiera odpowiedzi [HTTPS, REST/JSON] | filtry, dane terminu, zapis i anulowanie, odwołanie terminu oraz odczyt powiadomień |
 | Backend API | Baza danych | odczytuje i zapisuje rekordy [SQL] | transakcje i ograniczenia integralności |
 
 Brak potwierdzonych relacji do systemów zewnętrznych w v1. Gdy protokół nie jest znany, wpisujemy „do ustalenia” i dodajemy ryzyko — nie zakładamy integracji.
@@ -46,7 +46,7 @@ To moduły jednego kontenera, nie oddzielne usługi:
 2. **Terminy konsultacji** — tworzenie, edycja, anulowanie i walidacja.
 3. **Dostępność i zapisy** — limit miejsc, duplikaty, współbieżność.
 4. **Administracja** — aktywacja/dezaktywacja kont, przypisanie ról.
-5. **Statusy** — wynik zapisu, anulowania i odwołania terminu.
+5. **Statusy** — wynik zapisu, anulowania i odwołania terminu.\n6. **Powiadomienia i pierwszeństwo** — trwałe powiadomienia w aplikacji, wskazanie terminu priorytetowego i sprawdzenie daty „pierwszeństwoDo” przy operacji zapisu.
 
 Moduł komunikuje się z innymi przez jawne operacje; nie modyfikuje bezpośrednio tabel innego modułu. Cały backend wdrażany jest razem.
 
@@ -69,3 +69,4 @@ Moduł komunikuje się z innymi przez jawne operacje; nie modyfikuje bezpośredn
 - PostgreSQL jest kandydatem na silnik relacyjny — ADR-003.
 - SSO, SMTP, plan zajęć, kalendarz zewnętrzny i wideokonferencje są poza v1.
 - Ograniczeń UI nie traktujemy jako zabezpieczenia; reguły i uprawnienia egzekwuje backend.
+\n## Rozszerzenie architektury dla CR-01\n\n- SPA wyświetla powiadomienia w skrzynce aplikacji i oznacza termin objęty pierwszeństwem.\n- Backend API po odwołaniu aktualizuje status terminu i aktywnych zapisów, tworzy powiadomienia dla dotkniętych studentów oraz zapisuje termin końca pierwszeństwa. Przy zapisie porównuje aktualny czas z datą graniczną.\n- Relacyjna baza danych przechowuje powiadomienia i atrybut pierwszeństwa; operacja odwołania musi zachować spójność między statusem terminu, zapisami i powiadomieniami.\n- Nie wprowadzamy osobnego kontenera, SMTP, SMS ani zewnętrznej usługi powiadomień. Wygaśnięcie pierwszeństwa wynika z porównania czasu; nie wymaga cyklicznego procesu.\n- Zachowanie przy pełnym lub nieopublikowanym kolejnym terminie pozostaje otwarte (Q-15).\n

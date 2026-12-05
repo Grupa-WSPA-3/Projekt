@@ -6,7 +6,7 @@
 | Nazwa | Zarządzaj własnymi terminami |
 | Aktor główny | Wykładowca |
 | Aktorzy pomocniczy | Brak w v1 |
-| Wymagania | FR-11, FR-12, FR-14, FR-16; NFR-06 |
+| Wymagania | FR-11, FR-12; NFR-06 |
 | Historyjki / proces | US-05; P-02 (P-02.1–P-02.7) |
 | Warunki początkowe | Wykładowca jest zalogowany (UC-01). Terminy mogą istnieć lub nie. |
 | Wyzwalacz | Wykładowca chce opublikować nowy termin albo zmienić lub odwołać własny termin. |
@@ -27,9 +27,11 @@ Poniższa ścieżka przedstawia wariant utworzenia terminu. Edycja i anulowanie 
 ## Scenariusze alternatywne
 
 - **4a. Edycja własnego terminu.** Wykładowca wybiera istniejący własny termin → System sprawdza własność oraz brak aktywnych zapisów dla zmiany daty/godziny (BR-04, BR-05) → Wykładowca podaje zmiany → System waliduje zakres dat (BR-01) i zapisuje zmianę → powrót do kroku 8.
-- **4b. Anulowanie własnego terminu.** Wykładowca wybiera własny termin i potwierdza anulowanie → System sprawdza własność (BR-04) → System zmienia status terminu na Anulowany i aktualizuje statusy powiązanych aktywnych zapisów (BR-06) → System pokazuje wynik operacji → koniec PU.
+- **4b. Anulowanie własnego terminu.** Wykładowca wybiera operację odwołania → System przekazuje obsługę do osobnego przypadku [UC-08 — Odwołaj termin](UC-08-odwolaj-termin.md) i procesu [P-04](../04-procesy/P-04-odwolanie-konsultacji.md). Status zapisów, powiadomienia i pierwszeństwo nie są powtarzane w UC-05.
 
 ## Wyjątki
+
+Szczegółowe reguły odwołania terminu i skutki dla zapisów opisuje UC-08 / P-04 (CR-01). UC-05 skupia się na tworzeniu i edycji własnych terminów.
 
 - **2a.** Użytkownik nie ma roli Wykładowca → System odmawia operacji i nie zmienia danych (BR-04).
 - **6a.** Początek terminu jest w przeszłości albo koniec nie następuje po początku → System pokazuje błąd walidacji i nie tworzy terminu (BR-01).
