@@ -33,7 +33,12 @@ SKW ma uporządkować zapisy na konsultacje wykładowców w jednym miejscu. Stud
 | ADR-001 — narzędzia | [docs/adr/ADR-001-narzedzia.md](docs/adr/ADR-001-narzedzia.md) |
 | ADR-002 — modularny monolit | [docs/adr/ADR-002-styl-architektury.md](docs/adr/ADR-002-styl-architektury.md) |
 | ADR-003 — rdzeń SKW MAKE | [docs/adr/ADR-003-rdzen-skw-make.md](docs/adr/ADR-003-rdzen-skw-make.md) |
-| Model dziedzinowy | [docs/07-model-dziedzinowy/README.md](docs/07-model-dziedzinowy/README.md) |\n| Analiza wpływu CR-01 | [docs/spotkania/CR-01-analiza-wplywu.md](docs/spotkania/CR-01-analiza-wplywu.md) |\n| Nowy proces P-04 | [docs/04-procesy/P-04-odwolanie-konsultacji.md](docs/04-procesy/P-04-odwolanie-konsultacji.md) |\n| Nowy przypadek UC-08 | [docs/05-przypadki-uzycia/UC-08-odwolaj-termin.md](docs/05-przypadki-uzycia/UC-08-odwolaj-termin.md) |\n| CHANGELOG | [CHANGELOG.md](CHANGELOG.md) |\n| Backlog M1–M3 | [docs/backlog-m1-m3.md](docs/backlog-m1-m3.md) |
+| Model dziedzinowy | [docs/07-model-dziedzinowy/README.md](docs/07-model-dziedzinowy/README.md) |
+| Analiza wpływu CR-01 | [docs/spotkania/CR-01-analiza-wplywu.md](docs/spotkania/CR-01-analiza-wplywu.md) |
+| Nowy proces P-04 | [docs/04-procesy/P-04-odwolanie-konsultacji.md](docs/04-procesy/P-04-odwolanie-konsultacji.md) |
+| Nowy przypadek UC-08 | [docs/05-przypadki-uzycia/UC-08-odwolaj-termin.md](docs/05-przypadki-uzycia/UC-08-odwolaj-termin.md) |
+| CHANGELOG | [CHANGELOG.md](CHANGELOG.md) |
+| Backlog M1–M3 | [docs/backlog-m1-m3.md](docs/backlog-m1-m3.md) |
 | Checklista M1 / v0.5 | [docs/checklista-m1-v0.5.md](docs/checklista-m1-v0.5.md) |
 | Otwarte kwestie Q-01…Q-14 | [docs/12-otwarte-kwestie.md](docs/12-otwarte-kwestie.md) |
 | Rejestr ryzyk R-01…R-12 | [docs/13-ryzyka.md](docs/13-ryzyka.md) |
@@ -69,4 +74,7 @@ Pakiet 0.5 jest przygotowany do przeglądu zespołu. Propozycje ADR-002 i ADR-00
 ## Indeks dokumentacji
 
 Pełny indeks: [docs/README.md](docs/README.md)
-\n## Status CR-01 — stan roboczy\n\nKarta zmiany Temat 4 jest przeanalizowana; Issue #45, Q-15 #46 i Q-16 #47 istnieją. Zmiana jest przygotowywana w gałęzi i nie jest jeszcze zatwierdzona ani scalona. Powiadomienia aplikacyjne nie oznaczają integracji e-mail/SMS. Etykieta `zmiana` i milestone M2 wymagają ręcznego utworzenia w GitHub.\n
+
+## Status CR-01 — stan roboczy
+
+Karta zmiany Temat 4 jest przeanalizowana; Issue #45, Q-15 #46 i Q-16 #47 istnieją. Zmiana jest przygotowywana w gałęzi i nie jest jeszcze zatwierdzona ani scalona. Powiadomienia aplikacyjne nie oznaczają integracji e-mail/SMS. Etykieta `zmiana` i milestone M2 wymagają ręcznego utworzenia w GitHub.
