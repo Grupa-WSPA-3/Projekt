@@ -10,8 +10,9 @@ Dokumentacja opisuje zakres, wymagania, procesy biznesowe, model architektury og
 | [02-slownik.md](02-slownik.md) | słownik dziedzinowy, definicje, synonimy, homonimy |
 | [03-wymagania.md](03-wymagania.md) | N-xx, FR, NFR, BR, ograniczenia, historyjki GWT, MoSCoW |
 | [macierz-sledzenia.md](macierz-sledzenia.md) | powiązania N → FR → US → priorytet → proces |
-| [backlog-m1-m3.md](backlog-m1-m3.md) | widoki tabelaryczne M1–M3, Issues i zależności |
+| [backlog-m1-m3.md](backlog-m1-m3.md) | jeden GitHub Projects Board, kolumny Status, widoki M1–M3, Issues i zależności |
 | [checklista-m1-v0.5.md](checklista-m1-v0.5.md) | kontrola pakietu M1 i czynności wymagające potwierdzenia |
+| [checklista-zajecia-5.md](checklista-zajecia-5.md) | archiwalna kontrola dokumentacji według materiałów do zajęć 5 |
 | [checklista-zajecia-8-9.md](checklista-zajecia-8-9.md) | gotowość CR-01 i modelu dziedzinowego do zajęć 8–9 |
 | [12-otwarte-kwestie.md](12-otwarte-kwestie.md) | pytania Q-01…Q-16, właściciele, status i Issues |
 | [13-ryzyka.md](13-ryzyka.md) | rejestr ryzyk z P×S, przyczyną, właścicielem i reakcją |
