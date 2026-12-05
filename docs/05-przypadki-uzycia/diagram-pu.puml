@@ -1,11 +1,12 @@
 @startuml
 left to right direction
+
 skinparam backgroundColor #FFFFFF
 skinparam shadowing false
 skinparam packageStyle rectangle
 skinparam linetype ortho
-skinparam nodesep 42
-skinparam ranksep 48
+skinparam nodesep 70
+skinparam ranksep 80
 skinparam defaultFontName Arial
 skinparam defaultFontSize 16
 skinparam actor {
@@ -13,12 +14,12 @@ skinparam actor {
   FontColor #0F172A
 }
 skinparam usecase {
-  BackgroundColor #F8FAFC
+  BackgroundColor #FFFFFF
   BorderColor #64748B
   FontColor #0F172A
 }
 skinparam ArrowColor #64748B
-skinparam ArrowThickness 1.4
+skinparam ArrowThickness 1.6
 
 actor "Student" as Student
 actor "Wykładowca" as Lecturer
@@ -33,24 +34,34 @@ rectangle "SKW — System obsługi konsultacji wykładowców" {
   usecase "UC-06\nWyświetl listę zapisów" as UC06
   usecase "UC-07\nZarządzaj kontami\ni rolami" as UC07
 
+  ' Wymuszenie dwóch czytelnych kolumn przypadków użycia
   UC02 -[hidden]down- UC03
   UC03 -[hidden]down- UC04
   UC05 -[hidden]down- UC06
   UC06 -[hidden]down- UC07
+  UC07 -[hidden]down- UC08
   UC02 -[hidden]right- UC05
   UC03 -[hidden]right- UC06
   UC04 -[hidden]right- UC07
+  UC05 -[hidden]right- UC08
+  UC01 -[hidden]down- UC03
 }
 
-Student -- UC01
-Student -- UC02
-Student -- UC03
-Student -- UC04
-Lecturer -- UC01
-Lecturer -- UC05
-Lecturer -- UC06
-Admin -- UC01
-Admin -- UC07
+' Student: logowanie oraz funkcje studenta
+Student -[#2563EB]- UC01
+Student -[#2563EB]- UC02
+Student -[#2563EB]- UC03
+Student -[#2563EB]- UC04
+
+' Wykładowca: logowanie oraz funkcje wykładowcy
+Lecturer -[#0F766E]- UC01
+Lecturer -[#0F766E]- UC05
+Lecturer -[#0F766E]- UC06
+Lecturer -[#0F766E]- UC08
+
+' Administrator: logowanie oraz zarządzanie kontami i rolami
+Admin -[#7C3AED]- UC01
+Admin -[#7C3AED]- UC07
 
 note bottom of UC07
   UC-01 jest osobnym przypadkiem użycia.
