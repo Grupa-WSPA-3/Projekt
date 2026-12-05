@@ -23,7 +23,7 @@ Wszystkie istotne zmiany w dokumentacji i artefaktach projektu SKW są zapisywan
 - PR #49 (model dziedzinowy) — oczekuje na niezależny review.
 - PR CR-01 — oczekuje na review i rozwiązanie nakładania zmian w macierzy śledzenia.
 - ADR-004 i decyzja „przyjąć po negocjacji” — propozycja, niezatwierdzona zespołowo.
-- Q-15 i Q-16 — odpowiedzi klienta nie получены; не фиксировать допущения как potwierdzone.
+- Q-15 i Q-16 — nie uzyskano odpowiedzi klienta; nie przedstawiać założeń jako potwierdzonych.
 
 ## [0.5] — pakiet bazowy M1
 
