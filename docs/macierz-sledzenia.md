@@ -22,7 +22,7 @@ Kody potrzeb N-xx, FR-xx, NFR-xx, BR-xx, US-xx, P-xx oraz UC-xx są spójne z do
 | N-06 | FR-11 — utworzenie terminu przez wykładowcę | US-05 | Must | P-02.3–P-02.7 | UC-05 | TerminKonsultacji.status: brak → Aktywny |
 | N-06 | FR-12 — edycja własnego terminu bez aktywnych zapisów | US-05 | Should | P-02.3–P-02.7 | UC-05 | TerminKonsultacji.początek / koniec / limitMiejsc |
 | N-07, N-09 | FR-13 — lista zapisów dla własnego terminu | US-06 | Should | P-02.3, P-02.8 | UC-06 | Zapis; asocjacje Konto–Zapis–Termin |
-| N-06, N-10 | FR-14 — anulowanie własnego terminu i aktualizacja zapisów | US-05 | Must | P-02.3, P-02.6–P-02.8 | UC-05 | Termin.status: Aktywny → Odwołany; Zapis.status → AnulowanyPrzezProwadzacego |
+| N-06, N-10, N-11 | FR-14 — odwołanie własnego terminu i aktualizacja zapisów | US-08 | Must | P-02.3 (punkt wejścia); P-04.2–P-04.6 | UC-08 | TerminKonsultacji.status: Aktywny → Odwołany; Zapis.status → AnulowanyPrzezProwadzacego |
 | N-08 | FR-15 — administracja kontami i rolami | US-07 | Should | — (osobny proces administracyjny nie jest częścią P-01…P-03) | UC-07 | KontoUzytkownika.aktywne / rola |
 | N-10 | FR-16 — status własnego zapisu / odwołanego terminu | US-04, US-05 | Should | P-01.10, P-02.8, P-03.6 | UC-04, UC-05 | Zapis.status; status terminu powiązanego |
 | N-10 | FR-17 — komunikat o wyniku operacji zapisu | US-03, US-04 | Must | P-01.10–P-01.13, P-03.6 | UC-03 | wynik operacji / komunikat UI |
@@ -54,9 +54,9 @@ Charakterystyka Safety została omówiona w wymaganiach i uznana za nieadekwatn�
 | BR-01 — poprawny zakres dat i termin w przyszłości | P-02.5; P-01.6 | FR-11, FR-12, FR-18 |
 | BR-02 — limit aktywnych zapisów | P-01.3, P-01.8, P-01.9 | FR-03, FR-07, FR-08, FR-18 |
 | BR-03 — brak duplikatu aktywnego zapisu | P-01.7 | FR-09 |
-| BR-04 — operacje tylko na własnym zasobie / zgodnie z rolą | P-02.2, P-03.2 oraz kontrola autoryzacji w P-01 | FR-02, FR-10, FR-12, FR-13, FR-14, FR-15 |
+| BR-04 — operacje tylko na własnym zasobie / zgodnie z rolą | P-02.2, P-03.2, P-04.2 oraz kontrola autoryzacji w P-01 | FR-02, FR-10, FR-12, FR-13, FR-14, FR-15 |
 | BR-05 — blokada edycji obsadzonego terminu | P-02.6–P-02.7 | FR-12, FR-14 |
-| BR-06 — anulowany termin nie jest dostępny, a powiązane zapisy mają status | P-01.3, P-02.7–P-02.8 | FR-03, FR-14, FR-16, FR-18 |
+| BR-06 — anulowany termin nie jest dostępny, a powiązane zapisy mają status | P-01.3, P-02.7–P-02.8, P-04.4–P-04.6 | FR-03, FR-14, FR-16, FR-18 |
 | BR-07 — anulowany zapis zwalnia miejsce | P-01.9, P-03.6 | FR-08, FR-10 |
 | BR-08 — ograniczenie widoczności listy zapisów | P-02.2, P-02.8 | FR-02, FR-13 |
 | BR-09 — jedna podstawowa rola konta | warunek wejściowy P-01…P-03 / model kont | FR-01, FR-02, FR-15 |
