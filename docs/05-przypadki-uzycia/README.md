@@ -28,10 +28,10 @@ UC-01 „Zaloguj się” jest osobnym celem użytkownika. Pozostałe chronione p
 |---|---|---|---|---|
 | Student | US-01 | zalogować się i uzyskać dostęp zgodny z rolą | UC-01 — Zaloguj się | FR-01, FR-02 |
 | Student | US-02 | znaleźć przyszłą konsultację i sprawdzić szczegóły | UC-02 — Przeglądaj i wyszukaj konsultacje | FR-03, FR-04, FR-05, FR-06 |
-| Student | US-03 | zarezerwować dostępne miejsce | UC-03 — Zapisz się na konsultację | FR-07, FR-08, FR-09, FR-17, FR-18 |
+| Student | US-03 | zarezerwować dostępne miejsce i wykorzystać przysługujące pierwszeństwo, jeśli jest ważne | UC-03 — Zapisz się na konsultację | FR-07, FR-08, FR-09, FR-17, FR-18, FR-20 |
 | Student | US-04 | anulować własny zapis | UC-04 — Anuluj własny zapis | FR-10, FR-16 |
 | Wykładowca | US-01 | zalogować się i uzyskać dostęp zgodny z rolą | UC-01 — Zaloguj się | FR-01, FR-02 |
-| Wykładowca | US-05 | utrzymywać aktualną ofertę własnych konsultacji | UC-05 — Zarządzaj własnymi terminami | FR-11, FR-12, FR-14, FR-16 |
+| Wykładowca | US-05 | utrzymywać aktualną ofertę własnych konsultacji | UC-05 — Zarządzaj własnymi terminami | FR-11, FR-12 |
 | Wykładowca | US-06 | przygotować się do konsultacji, przeglądając listę zapisów | UC-06 — Wyświetl listę zapisów | FR-13 |
 | Wykładowca | US-08 | odwołać własny termin, powiadomić zapisanych i uruchomić pierwszeństwo | UC-08 — Odwołaj termin | FR-14, FR-19, FR-20 |
 | Administrator | US-01 | zalogować się i uzyskać dostęp zgodny z rolą | UC-01 — Zaloguj się | FR-01, FR-02 |
@@ -69,9 +69,9 @@ Scenariusze opisują cele aktorów, a nie ekrany ani kliknięcia. Każdy obejmuj
 |---|---|---|
 | US-01 | FR-01, FR-02 | UC-01 |
 | US-02 | FR-03 | UC-02; FR-04…FR-06 są Should i zawarte w tym samym celu wyszukania konsultacji |
-| US-03 | FR-07, FR-08, FR-09, FR-17 | UC-03 |
+| US-03 | FR-07, FR-08, FR-09, FR-17, FR-18, FR-20 | UC-03 |
 | US-04 | FR-10 | UC-04 |
-| US-05 | FR-11, FR-14 | UC-05 |
+| US-05 | FR-11, FR-12 | UC-05 |
 | US-06 | brak Must (Should) | UC-06 |
 | US-07 | brak Must (Should) | UC-07 |
 | US-08 | brak Must (Should); FR-14, FR-19 i FR-20 mają proponowany priorytet Should | UC-08 |
