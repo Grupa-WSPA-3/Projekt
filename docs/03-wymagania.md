@@ -1,10 +1,10 @@
 # Wymagania — System obsługi konsultacji wykładowców (SKW)
 
-**Wersja:** 0.2 — specyfikacja robocza po analizie procesów  
-**Status:** kompletna strukturalnie do przeglądu; wymagania oznaczone jako hipotezy nadal wymagają walidacji z klientem.  
+**Wersja:** 0.3 — propozycja rozszerzenia po analizie CR-01  
+**Status:** kompletna strukturalnie do przeglądu; FR-19, FR-20 i BR-11 są propozycją CR-01 oczekującą na review zespołu i doprecyzowanie Q-15/Q-16. Wymagania oznaczone jako hipotezy nadal wymagają walidacji z klientem.  
 **Zakres:** pierwsza wersja webowego systemu obsługi konsultacji.
 
-> **Źródła i wiarygodność:** potrzeby N-xx wynikają z karty projektu i analizy zespołu. W przekazanych plikach nie znaleziono rzeczywistych odpowiedzi z wywiadu. Nie przedstawiamy zatem hipotez jako potwierdzonych wypowiedzi klienta. Aktualizacje FR/BR po walkthrough procesów są oznaczone w sekcji 9 i powinny zostać zatwierdzone przez zespół.
+> **Źródła i wiarygodność:** potrzeby N-xx wynikają z karty projektu i analizy zespołu. W przekazanych plikach nie znaleziono rzeczywistych odpowiedzi z wywiadu. Nie przedstawiamy zatem hipotez jako potwierdzonych wypowiedzi klienta. Aktualizacje FR/BR po walkthrough procesów są oznaczone w sekcji 9; propozycja CR-01 jest opisana w sekcji 10 i wymaga zatwierdzenia zespołu.
 
 ## 1. Potrzeby
 
