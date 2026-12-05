@@ -39,7 +39,9 @@ flowchart LR
 | Administrator | SKW | aktywacja/dezaktywacja konta, przypisanie roli |
 | SKW | Administrator | wynik operacji administracyjnej |
 
-| SKW | Student | trwałe powiadomienie w skrzynce aplikacji po odwołaniu terminu; informacja o pierwszeństwie do wskazanego terminu przez 24 h |\n\n## Systemy zewnętrzne i granica v1
+| SKW | Student | trwałe powiadomienie w skrzynce aplikacji po odwołaniu terminu; informacja o pierwszeństwie do wskazanego terminu przez 24 h |
+
+## Systemy zewnętrzne i granica v1
 
 W procesach TO-BE P-01, P-02 i P-03 nie ma potwierdzonej integracji z osobnym systemem zewnętrznym. Dlatego v1 nie pokazuje jako aktywnych integracji SSO, serwera pocztowego, kalendarza ani systemu planu zajęć.
 
@@ -47,7 +49,11 @@ E-mail, komunikator i informacja ustna występują wyłącznie jako możliwe kan
 
 Poza zakresem v1 pozostają SSO, automatyczne e-mail/SMS, synchronizacja planu zajęć, wideokonferencje, płatności i natywna aplikacja mobilna. Włączenie integracji wymaga zmiany zakresu IN/OUT, wymagań, ryzyk i ADR.
 
-## Rozszerzenie CR-01\n\nCR-01 dodaje wyłącznie powiadomienia wewnątrz SKW. SPA prezentuje wiadomość po zalogowaniu; Backend API tworzy powiadomienie i weryfikuje termin ważności pierwszeństwa; baza danych przechowuje powiadomienie oraz datę graniczną. Nie dodajemy zewnętrznego serwera e-mail/SMS. Szczegóły: [analiza wpływu CR-01](../spotkania/CR-01-analiza-wplywu.md).\n\n## Kontrola spójności
+## Rozszerzenie CR-01
+
+CR-01 dodaje wyłącznie powiadomienia wewnątrz SKW. SPA prezentuje wiadomość po zalogowaniu; Backend API tworzy powiadomienie i weryfikuje termin ważności pierwszeństwa; baza danych przechowuje powiadomienie oraz datę graniczną. Nie dodajemy zewnętrznego serwera e-mail/SMS. Szczegóły: [analiza wpływu CR-01](../spotkania/CR-01-analiza-wplywu.md).
+
+## Kontrola spójności
 
 - [x] SKW jest jedynym projektowanym systemem.
 - [x] Pokazano Student, Wykładowcę i Administratora.
