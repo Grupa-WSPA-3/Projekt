@@ -33,6 +33,7 @@ SKW ma uporządkować zapisy na konsultacje wykładowców w jednym miejscu. Stud
 | ADR-001 — narzędzia | [docs/adr/ADR-001-narzedzia.md](docs/adr/ADR-001-narzedzia.md) |
 | ADR-002 — modularny monolit | [docs/adr/ADR-002-styl-architektury.md](docs/adr/ADR-002-styl-architektury.md) |
 | ADR-003 — rdzeń SKW MAKE | [docs/adr/ADR-003-rdzen-skw-make.md](docs/adr/ADR-003-rdzen-skw-make.md) |
+| ADR-004 — powiadomienia i pierwszeństwo (propozycja) | [docs/adr/ADR-004-powiadomienia-i-pierwszenstwo.md](docs/adr/ADR-004-powiadomienia-i-pierwszenstwo.md) |
 | Model dziedzinowy | [docs/07-model-dziedzinowy/README.md](docs/07-model-dziedzinowy/README.md) |
 | Analiza wpływu CR-01 | [docs/spotkania/CR-01-analiza-wplywu.md](docs/spotkania/CR-01-analiza-wplywu.md) |
 | Nowy proces P-04 | [docs/04-procesy/P-04-odwolanie-konsultacji.md](docs/04-procesy/P-04-odwolanie-konsultacji.md) |
