@@ -77,6 +77,7 @@ Co system **będzie** realizował?
 8. Tworzenie i edytowanie przez wykładowcę własnych terminów, zgodnie z przyjętymi regułami.
 9. Anulowanie własnego terminu przez wykładowcę oraz przeglądanie listy zapisanych studentów.
 10. Zarządzanie kontami i rolami przez administratora oraz wyświetlanie statusu i wyniku operacji.
+11. Zapisywanie powiadomień w aplikacji dla studentów, których konsultacja została odwołana, oraz 24-godzinne pierwszeństwo zapisu na kolejny termin tego samego wykładowcy (CR-01; zasady wyboru terminu do doprecyzowania).
 
 ---
 
@@ -103,8 +104,10 @@ Czego system **nie będzie** realizował w pierwszej wersji?
 5. Zapis studenta na termin z kontrolą dostępności i limitu miejsc.
 6. Anulowanie własnego zapisu przez studenta.
 7. Tworzenie i edycja własnych terminów przez wykładowcę.
-8. Anulowanie własnego terminu przez wykładowcę.
-9. Przeglądanie przez wykładowcę listy studentów zapisanych na jego termin.
+8. Odwołanie własnego terminu przez wykładowcę z aktualizacją statusu zapisów.
+9. Powiadomienie w aplikacji studentów zapisanych na odwołany termin.
+10. Przyznanie uprawnionym studentom pierwszeństwa zapisu na kolejny termin tego samego wykładowcy przez 24 godziny; pierwszeństwo nie omija limitu miejsc.
+11. Przeglądanie przez wykładowcę listy studentów zapisanych na jego termin.
 10. Zarządzanie kontami i rolami oraz prezentowanie statusu operacji przez system.
 
 ---
@@ -115,7 +118,8 @@ Czego system **nie będzie** realizował w pierwszej wersji?
 2. **Rola** — określenie uprawnień użytkownika: Student, Wykładowca lub Administrator.
 3. **Termin konsultacji** — wykładowca, początek i koniec, miejsce lub forma, limit miejsc i status.
 4. **Zapis** — powiązanie studenta z terminem, data wykonania operacji i status zapisu.
-5. **Lista zapisów / historia statusów** — zestaw zapisów powiązanych z terminem oraz informacja, czy zapis lub termin został anulowany.
+5. **Lista zapisów / historia statusów** — zestaw zapisów powiązanych z terminem oraz informacja, czy zapis został anulowany przez studenta czy przez prowadzącego.
+6. **Powiadomienie aplikacyjne** — trwała informacja o odwołaniu terminu, dostępna studentowi po zalogowaniu.
 
 ---
 
@@ -126,7 +130,8 @@ Czego system **nie będzie** realizował w pierwszej wersji?
 - Wykładowca zarządza wyłącznie własnymi terminami i listami zapisów.
 - Domyślny limit miejsc wynosi 1; możliwość konsultacji grupowych wymaga potwierdzenia.
 - Termin musi rozpoczynać się w przyszłości, a jego koniec musi być późniejszy niż początek.
-- W pierwszej wersji nie zakłada się integracji z SSO, planem zajęć ani zewnętrznym serwerem powiadomień.
+- W pierwszej wersji nie zakłada się integracji z SSO, planem zajęć ani zewnętrznym serwerem powiadomień; powiadomienia CR-01 są przechowywane w aplikacji.
+- Pierwszeństwo zapisu jest sprawdzane po stronie Backend API i nie może naruszyć limitu miejsc.
 - Założenia wynikające z braku rzeczywistego protokołu wywiadu muszą zostać zweryfikowane przed uznaniem wymagań za ostateczne.
 
 ---
