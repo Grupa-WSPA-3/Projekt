@@ -119,7 +119,7 @@ classDiagram
 - [Słownik dziedzinowy](../02-slownik.md)
 - [Wymagania](../03-wymagania.md)
 - [Przypadki użycia](../05-przypadki-uzycia/README.md)
-- [Analiza wpływu CR-01](../spotkania/CR-01-analiza-wplywu.md)
+- [Analiza wpływu CR-01](https://github.com/Grupa-WSPA-3/Projekt/issues/45)
 - [Macierz śledzenia](../macierz-sledzenia.md)
 
 **Do potwierdzenia:** Q-15 — wybór terminu priorytetowego; Q-16 — obowiązkowość powodu i ograniczenie czasowe odwołania.
