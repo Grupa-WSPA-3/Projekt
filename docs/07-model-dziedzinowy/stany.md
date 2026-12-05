@@ -51,4 +51,4 @@ Nie modelujemy jednego ogólnego stanu „Anulowany” dla zapisu. Rozdzielamy *
 
 - [Wymagania](../03-wymagania.md)
 - [Procesy](../04-procesy/README.md)
-- [Analiza CR-01](../spotkania/CR-01-analiza-wplywu.md)
+- [Analiza CR-01](https://github.com/Grupa-WSPA-3/Projekt/issues/45)
