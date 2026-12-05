@@ -20,6 +20,7 @@
 | N-08 | Administrator potrzebuje możliwości zarządzania kontami i rolami. | Administrator | Karta projektu 0.3, role | potrzeba — hipoteza |
 | N-09 | Użytkownik potrzebuje dostępu do czynności i danych odpowiednich dla swojej roli. | Student / wykładowca / administrator | Karta projektu 0.3, role i założenia | potrzeba projektowa |
 | N-10 | Użytkownik potrzebuje jasnej informacji o wyniku zapisu, anulowania lub odwołania terminu. | Student / wykładowca | wniosek zespołu z analizy procesów | hipoteza projektowa |
+| N-11 | Student, którego konsultacja została odwołana przez wykładowcę, chce otrzymać informację w systemie i mieć pierwszeństwo przy zapisie na kolejny termin tego wykładowcy. | Student | Karta zmiany CR-01, Temat 4 | potrzeba — scenariusz do walidacji |
 
 ## 2. Wymagania funkcjonalne (FR)
 
@@ -40,11 +41,13 @@ Priorytety dotyczą pierwszej wersji. Kryteria w tabeli są podstawą przyszłyc
 | FR-11 | System umożliwia wykładowcy utworzenie nowego terminu konsultacji. | N-06 | Must | poprawny przyszły termin zostaje zapisany i może być wyświetlony studentom |
 | FR-12 | System umożliwia wykładowcy edycję własnego terminu, jeżeli nie ma on aktywnych zapisów. | N-06 | Should | edycja terminu z aktywnymi zapisami jest blokowana w v1 |
 | FR-13 | System umożliwia wykładowcy wyświetlenie listy zapisanych studentów dla własnego terminu. | N-07, N-09 | Should | wykładowca nie widzi list zapisów innych wykładowców |
-| FR-14 | System umożliwia wykładowcy anulowanie własnego terminu i oznacza powiązane aktywne zapisy jako dotknięte odwołaniem terminu. | N-06, N-10 | Must | termin znika z listy dostępnych; status terminu i powiązanych zapisów jest jednoznaczny |
+| FR-14 | System umożliwia wykładowcy anulowanie własnego terminu i oznacza powiązane aktywne zapisy statusem „Anulowany przez prowadzącego”. | N-06, N-10 | Must | termin znika z listy dostępnych; status terminu i powiązanych zapisów jest jednoznaczny |
 | FR-15 | System umożliwia administratorowi aktywowanie i dezaktywowanie kont oraz przypisywanie ról. | N-08 | Should | zmiana roli wpływa na uprawnienia zgodnie z przyjętą sesją |
 | FR-16 | System wyświetla użytkownikowi status dotyczący jego zapisu lub odwołanego terminu. | N-10 | Should | status jest widoczny na liście własnych zapisów |
 | FR-17 | System wyświetla komunikat o powodzeniu lub przyczynie odrzucenia operacji zapisu. | N-10 | Must | komunikat nie potwierdza operacji, która nie została zapisana |
 | FR-18 | System odrzuca próbę zapisu na termin przeszły, anulowany lub pozbawiony wolnych miejsc. | N-04, N-10 | Should | oddzielne testy dla terminu przeszłego, anulowanego i pełnego |
+| FR-19 | System tworzy trwałe powiadomienie w aplikacji dla każdego studenta posiadającego aktywny zapis na termin odwołany przez jego wykładowcę. | N-11 | Should | każda osoba z aktywnym zapisem otrzymuje jedno powiązane powiadomienie; osoba bez zapisu nie otrzymuje powiadomienia |
+| FR-20 | System przyznaje studentowi, którego zapis został anulowany przez prowadzącego, pierwszeństwo zapisu na wskazany kolejny termin tego samego wykładowcy przez 24 godziny od odwołania. | N-11 | Should | Backend honoruje pierwszeństwo wyłącznie przed datą pierwszeństwoDo; nie omija limitu miejsc ani istniejących zapisów |
 
 ## 3. Wymagania niefunkcjonalne (NFR)
 
@@ -72,11 +75,12 @@ Wartości są mierzalnymi kryteriami projektowymi dla prototypu / przyszłej imp
 | BR-03 | Student może mieć tylko jeden aktywny zapis na dany termin. | N-04; do potwierdzenia | FR-09 |
 | BR-04 | Student anuluje wyłącznie własny zapis; wykładowca zarządza wyłącznie własnymi terminami; administrator zarządza kontami i rolami. | N-05, N-06, N-08, N-09 | FR-02, FR-10, FR-12, FR-13, FR-14, FR-15 |
 | BR-05 | W v1 termin z aktywnymi zapisami nie może być edytowany w zakresie daty i godziny; wykładowca anuluje go i tworzy nowy termin. | N-06; do potwierdzenia | FR-12, FR-14 |
-| BR-06 | Anulowany termin nie jest dostępny dla nowych zapisów; powiązane zapisy muszą mieć jednoznaczny status odwołania terminu. | N-06, N-10 | FR-14, FR-16, FR-18 |
+| BR-06 | Anulowany termin nie jest dostępny dla nowych zapisów; powiązane aktywne zapisy otrzymują status „Anulowany przez prowadzącego”, odrębny od anulowania przez studenta. | N-06, N-10 | FR-14, FR-16, FR-18 |
 | BR-07 | Aktywny zapis zajmuje jedno miejsce; anulowany zapis nie zajmuje miejsca. | N-04, N-05 | FR-08, FR-10 |
 | BR-08 | Lista zawierająca dane studentów jest widoczna wyłącznie dla wykładowcy danego terminu oraz administratora, jeżeli taki dostęp zostanie uzasadniony i zatwierdzony. | N-07, N-09; zakres admina otwarty | FR-02, FR-13 |
 | BR-09 | Każde konto ma jedną podstawową rolę: Student, Wykładowca albo Administrator. | N-08, N-09; założenie do potwierdzenia | FR-02, FR-15 |
 | BR-10 | Termin można zarezerwować tylko wtedy, gdy w chwili zatwierdzania jest aktywny, rozpoczyna się w przyszłości i ma co najmniej jedno wolne miejsce. Samo wcześniejsze wyświetlenie terminu nie rezerwuje miejsca. | walkthrough P-01; nowa reguła do zatwierdzenia | FR-03, FR-07, FR-08, FR-18 |
+| BR-11 | Student, którego aktywny zapis został anulowany przez prowadzącego, ma pierwszeństwo zapisu na wskazany kolejny termin tego samego wykładowcy przez 24 godziny zegarowe od skutecznego odwołania. Backend sprawdza termin ważności pierwszeństwa przy zapisie. Pierwszeństwo nie omija limitu miejsc i nie odbiera miejsca osobie już zapisanej. Zasada wyboru terminu, gdy najbliższy jest pełny albo nieopublikowany, pozostaje otwarta w Q-15. | N-11; CR-01 — propozycja do zatwierdzenia | FR-19, FR-20 |
 
 ## 5. Ograniczenia
 
@@ -107,10 +111,11 @@ Wartości są mierzalnymi kryteriami projektowymi dla prototypu / przyszłej imp
 
 ### US-03 — Zapis na konsultację
 **Jako** student **chcę** zarezerwować wolne miejsce, **aby** mieć potwierdzony termin rozmowy z wykładowcą.  
-**Wymagania:** FR-07, FR-08, FR-09, FR-17, FR-18 · **Priorytet:** Must (FR-07/08/09/17), Should (FR-18)
+**Wymagania:** FR-07, FR-08, FR-09, FR-17, FR-18, FR-20 · **Priorytet:** Must (FR-07/08/09/17), Should (FR-18/20)
 
 - **Given** termin jest aktywny, przyszły, ma wolne miejsce, a student nie ma na nim aktywnego zapisu, **When** zatwierdza zapis, **Then** system tworzy dokładnie jeden aktywny zapis i pokazuje potwierdzenie.
 - **Given** pozostało jedno miejsce, **When** dwóch studentów próbuje zapisać się równocześnie, **Then** aktywny jest najwyżej jeden nowy zapis.
+- **Given** student ma zapis anulowany przez prowadzącego i pierwszeństwo do wybranego kolejnego terminu jest nadal ważne, **When** zatwierdza zapis, **Then** system rozpoznaje pierwszeństwo, ale nadal sprawdza limit miejsc i nie odbiera miejsca osobie już zapisanej (FR-20, BR-11).
 - **Given** student ma już aktywny zapis na termin, **When** ponawia próbę, **Then** system nie tworzy duplikatu.
 - **Given** termin jest przeszły, anulowany lub pełny, **When** student próbuje się zapisać, **Then** system odrzuca operację i podaje przyczynę.
 
@@ -123,7 +128,7 @@ Wartości są mierzalnymi kryteriami projektowymi dla prototypu / przyszłej imp
 
 ### US-05 — Zarządzanie terminami przez wykładowcę
 **Jako** wykładowca **chcę** tworzyć, edytować i anulować własne terminy, **aby** utrzymywać aktualną ofertę konsultacji.  
-**Wymagania:** FR-11, FR-12, FR-14, FR-16 · **Priorytet:** Must (FR-11/14), Should (FR-12/16)
+**Wymagania:** FR-11, FR-12 · **Priorytet:** Must (FR-11), Should (FR-12)
 
 - **Given** wykładowca wprowadza przyszły termin z poprawnym zakresem czasu, **When** zapisuje termin, **Then** termin zostaje utworzony.
 - **Given** termin ma aktywne zapisy, **When** wykładowca próbuje zmienić datę lub godzinę, **Then** system blokuje edycję zgodnie z BR-05.
@@ -143,6 +148,16 @@ Wartości są mierzalnymi kryteriami projektowymi dla prototypu / przyszłej imp
 - **Given** administrator jest zalogowany, **When** dezaktywuje konto użytkownika, **Then** konto traci możliwość rozpoczęcia nowej sesji.
 - **Given** użytkownik nie ma roli administratora, **When** próbuje zmienić status konta lub rolę, **Then** system odmawia i nie zapisuje zmiany.
 
+### US-08 — Odwołanie konsultacji i poinformowanie zapisanych studentów
+
+**Jako** wykładowca **chcę** odwołać własny termin i automatycznie poinformować zapisanych studentów, **aby** nie dowiadywali się o zmianie przypadkowo i mogli skorzystać z czasowego pierwszeństwa na kolejny termin.  
+**Wymagania:** FR-14, FR-19, FR-20 · **Priorytet:** Should (propozycja CR-01)
+
+- **Given** wykładowca jest właścicielem aktywnego terminu z aktywnymi zapisami, **When** potwierdza odwołanie, **Then** system zmienia status terminu na Odwołany, a aktywne zapisy na Anulowany przez prowadzącego.
+- **Given** zapisy zostały anulowane przez prowadzącego, **When** system kończy odwołanie, **Then** tworzy powiadomienie aplikacyjne dla każdego studenta z aktywnym zapisem.
+- **Given** student ma przyznane pierwszeństwo, **When** próbuje zapisać się na wskazany kolejny termin przed upływem 24 godzin, **Then** Backend uwzględnia pierwszeństwo, ale nie przekracza limitu miejsc.
+- **Given** użytkownik nie jest właścicielem terminu albo termin jest już odwołany, **When** próbuje odwołać termin, **Then** system odmawia bez zmiany danych.
+
 ## 7. Pytania otwarte
 
 Szczegóły, właściciele, status i odpowiadające Issues znajdują się w [otwartych kwestiach](12-otwarte-kwestie.md). Kwestie o największym wpływie na model: limit miejsc, termin anulowania zapisu, edycja terminu z zapisami, aktywacja kont, zakres dostępu administratora, forma konsultacji oraz retencja danych.
@@ -152,7 +167,7 @@ Szczegóły, właściciele, status i odpowiadające Issues znajdują się w [otw
 | Priorytet | Wymagania | Liczba |
 |---|---|---:|
 | Must | FR-01, FR-02, FR-03, FR-07, FR-08, FR-09, FR-10, FR-11, FR-14, FR-17 | 10 |
-| Should | FR-04, FR-05, FR-06, FR-12, FR-13, FR-15, FR-16, FR-18 | 8 |
+| Should | FR-04, FR-05, FR-06, FR-12, FR-13, FR-15, FR-16, FR-18, FR-19, FR-20 | 10 |
 | Could | brak w obecnej wersji | 0 |
 | Won't now | wideokonferencje, powiadomienia e-mail/SMS, SSO, integracja z planem zajęć, aplikacja natywna, rezerwacje cykliczne | poza FR v1 |
 
@@ -164,3 +179,11 @@ Szczegóły, właściciele, status i odpowiadające Issues znajdują się w [otw
 | FR-14 | rozszerzono o jednoznaczny status powiązanych zapisów po odwołaniu terminu | P-02.7; student musi rozpoznać, dlaczego termin przestał obowiązywać |
 | BR-10 | dodano regułę: zapis możliwy wyłącznie dla terminu aktywnego, przyszłego i z wolnym miejscem w chwili zatwierdzenia | P-01.6–P-01.8; nowa reguła do walidacji |
 
+
+## 10. Aktualizacja po CR-01 — karta zmiany z zajęć 8
+
+- Dodano N-11, FR-19, FR-20, BR-11 oraz US-08 na podstawie karty zmiany Temat 4.
+- FR-14 i BR-06 rozróżniają teraz status anulowania przez prowadzącego od anulowania przez studenta.
+- Powiadomienia są trwałe i wewnątrz aplikacji; e-mail/SMS pozostają poza v1.
+- 24-godzinne pierwszeństwo jest propozycją zegarową; kontrola limitu miejsc pozostaje nadrzędna.
+- Q-15 i Q-16 nie mają jeszcze odpowiedzi klienta, więc szczegóły pełnego / nieopublikowanego terminu oraz obowiązkowość powodu i odwołanie na mniej niż 2 h pozostają otwarte.
