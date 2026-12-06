@@ -5,13 +5,13 @@
 **Oceny:** jakościowa ocena zespołu, nie wynik pomiarów.
 
 ## Skala
-
+ 
 - **P — prawdopodobieństwo:** 1 niskie, 2 średnie, 3 wysokie.
 - **S — skutek:** 1 mały, 2 średni, 3 duży.
 - **Ocena:** P × S. Wynik 6–9 jest wysoki i wymaga zaplanowanej reakcji oraz powiązanego Issue.
 - **Rodzaj projektowy:** ryzyko pracy zespołu lub realizacji projektu.
 - **Rodzaj produktowy:** ryzyko działania, bezpieczeństwa, jakości lub otoczenia systemu.
-
+ 
 ## Rejestr
 
 | ID | Rodzaj | Zdarzenie ryzykowne | Przyczyna | P | S | P×S | Reakcja (strategia i działanie) | Właściciel | Status | Powiązane Issue |
