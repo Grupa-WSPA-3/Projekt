@@ -14,6 +14,7 @@
 | Reguła BR-11 — 24-godzinne pierwszeństwo | [Wymagania](03-wymagania.md) | [x] propozycja |
 | Nowa historyjka US-08 i przypadek UC-08 | [UC-08](05-przypadki-uzycia/UC-08-odwolaj-termin.md) | [x] |
 | Proces P-04: opis, BPMN 2.0 i eksport SVG | [P-04](04-procesy/P-04-odwolanie-konsultacji.md) | [x] |
+| Kontrola pierwszeństwa w głównym procesie zapisu | P-01.8, źródło BPMN, SVG i macierz śledzenia | [x] PR #52 |
 | Aktualizacja słownika, macierzy, ryzyk i C4 | odpowiednie dokumenty w katalogu docs | [x] do przeglądu |
 | ADR-004 — powiadomienia aplikacyjne i pierwszeństwo | [ADR-004](adr/ADR-004-powiadomienia-i-pierwszenstwo.md) | [x] propozycja |
 
