@@ -1,6 +1,6 @@
 # P-01 — Przeglądanie i zapis na konsultację (TO-BE)
 
-**Wersja:** 0.3 — główny proces TO-BE po walkthrough  
+**Wersja:** 0.4 — główny proces TO-BE po CR-01  
 **Właściciel procesu:** Maksym Tymoshenko  
 **Pula BPMN:** Uczelnia  
 **Tory:** Student, System SKW  
@@ -51,7 +51,7 @@ Diagram przedstawia jedną pulę „Uczelnia” z torami Student i System SKW. S
 | P-01.5 | Student | użytkownika | inicjuje zapis na wybrany termin | N-04, FR-07 |
 | P-01.6 | System SKW | usługi | sprawdza, czy termin istnieje, jest aktywny i rozpoczyna się w przyszłości | FR-18, BR-01, BR-10 |
 | P-01.7 | System SKW | usługi | sprawdza, czy student nie ma już aktywnego zapisu na ten termin | FR-09, BR-03 |
-| P-01.8 | System SKW | usługi | atomowo sprawdza dostępność miejsca w chwili zatwierdzania | FR-08, FR-18, BR-02, BR-10 |
+| P-01.8 | System SKW | usługi | sprawdza ważność pierwszeństwa CR-01, jeśli dotyczy, a następnie atomowo dostępność miejsca w chwili zatwierdzania | FR-08, FR-18, FR-20, BR-02, BR-10, BR-11 |
 | P-01.9 | System SKW | usługi | tworzy zapis i aktualizuje dostępność terminu | FR-07, BR-02, BR-07 |
 | P-01.10 | System SKW | usługi | pokazuje studentowi wynik operacji i aktualny status | FR-16, FR-17 |
 | P-01.11 | System SKW | usługi — wyjątek | odmawia zapisu, ponieważ termin jest niedostępny | FR-17, FR-18 |
@@ -64,7 +64,7 @@ Diagram przedstawia jedną pulę „Uczelnia” z torami Student i System SKW. S
 |---|---|---|---|
 | G-01 | Czy termin istnieje, jest aktywny i przyszły? | przejdź do P-01.7 | P-01.11 → „Termin niedostępny” |
 | G-02 | Czy student ma już aktywny zapis na ten termin? | P-01.12 → „Duplikat” | przejdź do P-01.8 |
-| G-03 | Czy w chwili zatwierdzania jest wolne miejsce? | przejdź do P-01.9 | P-01.13 → „Brak miejsca” |
+| G-03 | Czy w chwili zatwierdzania jest wolne miejsce? | przejdź do P-01.9; ważne pierwszeństwo jest uwzględnione, ale nie zmienia limitu | P-01.13 → „Brak miejsca” |
 
 ## Wyjątki i ścieżki alternatywne
 
@@ -72,9 +72,11 @@ Diagram przedstawia jedną pulę „Uczelnia” z torami Student i System SKW. S
 2. **Student ponawia próbę zapisu na ten sam termin.** G-02 = TAK; system nie tworzy duplikatu.
 3. **Dwie osoby jednocześnie próbują zająć ostatnie miejsce.** G-03 jest rozstrzygana atomowo; najwyżej jedna transakcja może utworzyć zapis, druga kończy się wynikiem „Brak miejsca”.
 4. **Brak wolnych terminów w wynikach wyszukiwania.** System pokazuje pustą listę; student może zmienić kryteria albo zakończyć przeglądanie bez rezerwacji.
+5. **Pierwszeństwo CR-01.** Jeżeli student ma ważne pierwszeństwo do wskazanego terminu, system uwzględnia je przy zapisie; nadal atomowo sprawdza limit miejsc i nie tworzy rezerwacji automatycznie.
 
 ## Walkthrough — aktualizacje specyfikacji
 
+- **FR-20 / BR-11 po CR-01:** przy zapisie system sprawdza, czy student ma ważne pierwszeństwo do wskazanego terminu; uprawnienie nie omija limitu miejsc (P-01.8).
 - **FR-08** doprecyzowano: kontrola miejsca musi nastąpić atomowo w chwili zatwierdzania zapisu, a nie tylko podczas wcześniejszego wyświetlenia listy (P-01.8).
 - **BR-10** dodano: zapis jest możliwy tylko wtedy, gdy termin jest aktywny, przyszły i ma wolne miejsce w chwili zatwierdzania (P-01.6–P-01.8).
 - FR-18 pozostaje priorytetem **Should**: walidacje terminu przeszłego/anulowanego i braku miejsca są częściowo współdzielone z FR-03 i FR-08. Wymaganie nadal ma osobne scenariusze negatywne.

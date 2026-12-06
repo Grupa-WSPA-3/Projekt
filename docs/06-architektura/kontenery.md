@@ -46,7 +46,8 @@ To moduły jednego kontenera, nie oddzielne usługi:
 2. **Terminy konsultacji** — tworzenie, edycja, anulowanie i walidacja.
 3. **Dostępność i zapisy** — limit miejsc, duplikaty, współbieżność.
 4. **Administracja** — aktywacja/dezaktywacja kont, przypisanie ról.
-5. **Statusy** — wynik zapisu, anulowania i odwołania terminu.\n6. **Powiadomienia i pierwszeństwo** — trwałe powiadomienia w aplikacji, wskazanie terminu priorytetowego i sprawdzenie daty „pierwszeństwoDo” przy operacji zapisu.
+5. **Statusy** — wynik zapisu, anulowania i odwołania terminu.
+6. **Powiadomienia i pierwszeństwo** — trwałe powiadomienia w aplikacji, wskazanie terminu priorytetowego i sprawdzenie daty „pierwszeństwoDo” przy operacji zapisu.
 
 Moduł komunikuje się z innymi przez jawne operacje; nie modyfikuje bezpośrednio tabel innego modułu. Cały backend wdrażany jest razem.
 
@@ -69,4 +70,12 @@ Moduł komunikuje się z innymi przez jawne operacje; nie modyfikuje bezpośredn
 - PostgreSQL jest kandydatem na silnik relacyjny — ADR-003.
 - SSO, SMTP, plan zajęć, kalendarz zewnętrzny i wideokonferencje są poza v1.
 - Ograniczeń UI nie traktujemy jako zabezpieczenia; reguły i uprawnienia egzekwuje backend.
-\n## Rozszerzenie architektury dla CR-01\n\n- SPA wyświetla powiadomienia w skrzynce aplikacji i oznacza termin objęty pierwszeństwem.\n- Backend API po odwołaniu aktualizuje status terminu i aktywnych zapisów, tworzy powiadomienia dla dotkniętych studentów oraz zapisuje termin końca pierwszeństwa. Przy zapisie porównuje aktualny czas z datą graniczną.\n- Relacyjna baza danych przechowuje powiadomienia i atrybut pierwszeństwa; operacja odwołania musi zachować spójność między statusem terminu, zapisami i powiadomieniami.\n- Nie wprowadzamy osobnego kontenera, SMTP, SMS ani zewnętrznej usługi powiadomień. Wygaśnięcie pierwszeństwa wynika z porównania czasu; nie wymaga cyklicznego procesu.\n- Zachowanie przy pełnym lub nieopublikowanym kolejnym terminie pozostaje otwarte (Q-15).\n
+
+## Rozszerzenie architektury dla CR-01
+
+- SPA wyświetla powiadomienia w skrzynce aplikacji i oznacza termin objęty pierwszeństwem.
+- Backend API po odwołaniu aktualizuje status terminu i aktywnych zapisów, tworzy powiadomienia dla dotkniętych studentów oraz zapisuje termin końca pierwszeństwa. Przy zapisie porównuje aktualny czas z datą graniczną.
+- Relacyjna baza danych przechowuje powiadomienia i atrybut pierwszeństwa; operacja odwołania musi zachować spójność między statusem terminu, zapisami i powiadomieniami.
+- Nie wprowadzamy osobnego kontenera, SMTP, SMS ani zewnętrznej usługi powiadomień. Wygaśnięcie pierwszeństwa wynika z porównania czasu; nie wymaga cyklicznego procesu.
+- Zachowanie przy pełnym lub nieopublikowanym kolejnym terminie pozostaje otwarte (Q-15).
+

@@ -27,6 +27,7 @@ Backend pozostaje jednym wdrażanym artefaktem. W jego wnętrzu wyznacza się mo
 - Dostępność i zapisy;
 - Administracja;
 - Statusy operacji.
+- Powiadomienia i pierwszeństwo — trwałe komunikaty aplikacyjne oraz kontrola 24-godzinnego okna.
 
 Moduły komunikują się przez jawne operacje / interfejsy backendu. Moduł nie odczytuje ani nie modyfikuje bezpośrednio tabel należących do innego modułu. Wspólna transakcja backendu i bazy obsługuje krytyczną operację zapisu na ostatnie miejsce.
 

@@ -16,7 +16,7 @@ Główną wartością SKW jest nie samo wyświetlanie kalendarza, lecz zestaw re
 - wykładowca zarządza wyłącznie własnymi terminami;
 - anulowanie terminu musi być widoczne w statusach powiązanych zapisów.
 
-Są to reguły opisane w FR-02…FR-18 i BR-01…BR-10. Gotowa usługa rezerwacyjna mogłaby zapewniać ogólny kalendarz, lecz jej dopasowanie do reguł, modelu ról i statusów nie zostało potwierdzone.
+Są to reguły opisane w FR-02…FR-20 i BR-01…BR-11. Po CR-01 rdzeń SKW obejmuje również trwałe powiadomienia aplikacyjne i kontrolę 24-godzinnego pierwszeństwa (FR-19, FR-20, BR-11); nie oznacza to integracji z zewnętrznym dostawcą e-mail/SMS. Zmiany CR-01 pozostają propozycją do zatwierdzenia przez zespół. Gotowa usługa rezerwacyjna mogłaby zapewniać ogólny kalendarz, lecz jej dopasowanie do reguł, modelu ról i statusów nie zostało potwierdzone.
 
 ## Rozważane opcje
 

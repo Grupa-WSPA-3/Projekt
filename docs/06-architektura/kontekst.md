@@ -33,13 +33,12 @@ flowchart LR
 | Nadawca | Odbiorca | Informacja / czynność |
 |---|---|---|
 | Student | SKW | kryteria wyszukiwania, wybrany termin, żądanie zapisu/anulowania |
-| SKW | Student | dostępne terminy, szczegóły, wynik operacji, status zapisu, powiadomienie o odwołaniu i data końca pierwszeństwa |
+| SKW | Student | dostępne terminy, szczegóły, wynik operacji, status zapisu, trwałe powiadomienie o odwołaniu i data końca pierwszeństwa |
 | Wykładowca | SKW | dane terminu, żądanie utworzenia/edycji/anulowania |
 | SKW | Wykładowca | własne terminy, wolne miejsca, lista zapisów |
 | Administrator | SKW | aktywacja/dezaktywacja konta, przypisanie roli |
 | SKW | Administrator | wynik operacji administracyjnej |
 
-| SKW | Student | trwałe powiadomienie w skrzynce aplikacji po odwołaniu terminu; informacja o pierwszeństwie do wskazanego terminu przez 24 h |
 
 ## Systemy zewnętrzne i granica v1
 
