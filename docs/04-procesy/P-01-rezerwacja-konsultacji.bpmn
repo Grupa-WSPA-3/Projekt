@@ -54,7 +54,7 @@
     <bpmn:exclusiveGateway id="Gateway_Duplicate" name="Student ma już aktywny zapis?"/>
     <bpmn:serviceTask id="Task_RejectDuplicate" name="Odrzuca duplikat i pokazuje istniejący zapis"/>
     <bpmn:endEvent id="End_Duplicate" name="Koniec: duplikat — bez nowego zapisu"/>
-    <bpmn:serviceTask id="Task_CheckCapacity" name="Atomowo sprawdza dostępność miejsca w chwili zatwierdzania"/>
+    <bpmn:serviceTask id="Task_CheckCapacity" name="Sprawdza ważność pierwszeństwa (jeśli dotyczy) i atomowo dostępność miejsca w chwili zatwierdzania"/>
     <bpmn:exclusiveGateway id="Gateway_Capacity" name="Czy w chwili zatwierdzania jest wolne miejsce?"/>
     <bpmn:serviceTask id="Task_RejectFull" name="Odrzuca zapis i podaje powód: brak miejsca"/>
     <bpmn:endEvent id="End_NoCapacity" name="Koniec: brak miejsca — bez zapisu"/>
