@@ -43,12 +43,13 @@ SKW ma uporządkować zapisy na konsultacje wykładowców w jednym miejscu. Stud
 | Checklista zajęć 8–9 | [docs/checklista-zajecia-8-9.md](docs/checklista-zajecia-8-9.md) |
 | Backlog M1–M3 | [docs/backlog-m1-m3.md](docs/backlog-m1-m3.md) |
 | Checklista M1 / v0.5 | [docs/checklista-m1-v0.5.md](docs/checklista-m1-v0.5.md) |
-| Otwarte kwestie Q-01…Q-14 | [docs/12-otwarte-kwestie.md](docs/12-otwarte-kwestie.md) |
+| Otwarte kwestie Q-01…Q-16 | [docs/12-otwarte-kwestie.md](docs/12-otwarte-kwestie.md) |
 | Rejestr ryzyk R-01…R-12 | [docs/13-ryzyka.md](docs/13-ryzyka.md) |
 
 ## Stan pakietu M1 i CR-01
 
-- wymagania: 10 potrzeb, 18 FR (10 Must / 8 Should), 8 mierzalnych NFR i 10 BR;
+- bazowy zakres M1: 10 potrzeb, 18 FR (10 Must / 8 Should), 8 mierzalnych NFR i 10 BR;
+- po CR-01: N-11, FR-19/FR-20 i BR-11; aktualna specyfikacja obejmuje łącznie 20 FR (10 Must / 10 Should) oraz 11 BR;
 - historyjki: US-01…US-07, wraz z kryteriami GWT dla wymagań Must;
 - procesy: P-00 AS-IS oraz P-01, P-02, P-03 TO-BE; CR-01 dodaje P-04 w oddzielnej zmianie;
 - macierz śledzenia: potrzeba → wymaganie → historyjka → priorytet → proces;
