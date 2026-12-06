@@ -48,7 +48,6 @@ To moduły jednego kontenera, nie oddzielne usługi:
 4. **Administracja** — aktywacja/dezaktywacja kont, przypisanie ról.
 5. **Statusy** — wynik zapisu, anulowania i odwołania terminu.
 6. **Powiadomienia i pierwszeństwo** — trwałe powiadomienia w aplikacji, wskazanie terminu priorytetowego i sprawdzenie daty „pierwszeństwoDo” przy operacji zapisu.
-6. **Powiadomienia i pierwszeństwo** — trwałe powiadomienia w aplikacji, wskazanie terminu priorytetowego i sprawdzenie daty „pierwszeństwoDo” przy operacji zapisu.
 
 Moduł komunikuje się z innymi przez jawne operacje; nie modyfikuje bezpośrednio tabel innego modułu. Cały backend wdrażany jest razem.
 
