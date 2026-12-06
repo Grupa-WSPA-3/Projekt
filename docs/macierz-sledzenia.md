@@ -28,7 +28,7 @@ Kody potrzeb N-xx, FR-xx, NFR-xx, BR-xx, US-xx, P-xx oraz UC-xx są spójne z do
 | N-10 | FR-17 — komunikat o wyniku operacji zapisu | US-03, US-04 | Must | P-01.10–P-01.13, P-03.6 | UC-03 | wynik operacji / komunikat UI |
 | N-04, N-10 | FR-18 — odmowa zapisu na termin niedostępny | US-03 | Should | P-01.6, P-01.8, P-01.11, P-01.13 | UC-03 | Termin.status i liczba wolnych miejsc wyliczana |
 | N-11 | FR-19 — powiadomienie aplikacyjne po odwołaniu | US-08 | Should | P-04.8–P-04.9 | UC-08 | Powiadomienie |
-| N-11 | FR-20 — pierwszeństwo zapisu przez 24 h | US-03, US-08 | Should | P-04.7–P-04.10; P-01 przy rezerwacji | UC-03, UC-08 | Zapis.pierwszenstwoDo; Zapis → TerminKonsultacji |
+| N-11 | FR-20 — pierwszeństwo zapisu przez 24 h | US-03, US-08 | Should | P-04.7–P-04.10; P-01.8 przy rezerwacji | UC-03, UC-08 | Zapis.pierwszenstwoDo; Zapis → TerminKonsultacji |
 
 **Uwaga dotycząca pustego procesu:** FR-15 jest funkcją administratora i nie mieści się w trzech wybranych procesach studenta / wykładowcy P-01…P-03. W kolumnie Proces pozostaje „—”, ale FR-15 ma cel aktora w UC-07. Nie dopisujemy fikcyjnego procesu BPMN.
 
