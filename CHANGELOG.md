@@ -1,7 +1,7 @@
 # Changelog
 
 Wszystkie istotne zmiany w dokumentacji i artefaktach projektu SKW są zapisywane w tym pliku. Zmiany oczekujące na przegląd trafiają do sekcji `[Nieopublikowane]`; numer wydania jest przypisywany dopiero po utworzeniu odpowiedniego tagu i Release.
-
+ 
 ## [Nieopublikowane]
 
 ### Dodane
