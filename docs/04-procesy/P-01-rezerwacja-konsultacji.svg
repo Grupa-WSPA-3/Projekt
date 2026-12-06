@@ -89,7 +89,7 @@
 <text class="no" x="1840" y="384">NIE</text>
 
 <rect class="service" x="1870" y="355" width="165" height="85"/>
-<text class="taskText" x="1952" y="382" text-anchor="middle"><tspan x="1952">Atomowo sprawdza</tspan><tspan x="1952" dy="20">wolne miejsce</tspan></text>
+<text class="taskText" x="1952" y="372" text-anchor="middle"><tspan x="1952">Sprawdza ważność</tspan><tspan x="1952" dy="20">pierwszeństwa i</tspan><tspan x="1952" dy="20">atomowo limit miejsc</tspan></text>
 <path class="flow" d="M2035 397 H2070"/>
 <polygon class="gateway" points="2105,362 2140,397 2105,432 2070,397"/>
 <text class="small" x="2105" y="462" text-anchor="middle">Jest wolne</text>
@@ -114,5 +114,5 @@
 <text class="small" x="2540" y="345" text-anchor="end">Zapis potwierdzony</text>
 
 <text class="footer" x="85" y="700">Wyjątki: termin nieaktywny / przeszły, duplikat aktywnego zapisu, brak miejsca (w tym równoczesna próba zajęcia ostatniego miejsca).</text>
-<text class="footer" x="85" y="721">Wyświetlenie terminu nie rezerwuje miejsca. Kontrola limitu jest wykonywana ponownie atomowo przed utworzeniem zapisu. Diagram jest zgodny ze źródłem BPMN P-01.</text>
+<text class="footer" x="85" y="721">Wyświetlenie terminu nie rezerwuje miejsca. System uwzględnia ważne pierwszeństwo CR-01, ale nie omija limitu; kontrola limitu jest atomowa. Diagram jest zgodny ze źródłem BPMN P-01.</text>
 </svg>
