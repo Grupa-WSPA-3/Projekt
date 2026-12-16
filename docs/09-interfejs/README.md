@@ -3,7 +3,7 @@
 **Status:** projekt koncepcyjny do review; prototyp jest demonstracją scenariuszy, nie implementacją backendu.
 
 ## Artefakty
-- [ekrany-kandydaci.md](ekrany-kandydaci.md) — kandydaci na ekrany wyprowadzeni z PU i kroków System.
+- [ekrany-kandydaci.md](ekrany-kandydaci.md) — kandydaci na ekrany wyprowadzeni z PU i kroków System.\n- [ekrany/README.md](ekrany/README.md) — status kart ekranów i plików źródłowych.
 - [mapa-ekranow.md](mapa-ekranow.md) — nawigacja i dostępność według ról.
 - [przeplywy.md](przeplywy.md) — przepływy S1–S3 wraz z alternatywami i błędami.
 - [test-uzytecznosci-plan.md](test-uzytecznosci-plan.md) — pięć zadań w języku użytkownika i kryteria sukcesu.
