@@ -1,32 +1,20 @@
-# Baza danych SKW — wstępny model logiczny
+# Model danych SKW — ERD, schemat logiczny i polityka danych
 
-**Status:** propozycja logiczna do dalszej walidacji; nie jest migracją SQL ani zatwierdzonym schematem fizycznym. Nazwy tabel są robocze.
+**Status:** propozycja logiczna do niezależnego review; nie jest migracją produkcyjną ani potwierdzeniem wdrożenia. Przykładowy DDL używa PostgreSQL jako kandydata, niezatwierdzonego wyboru technologicznego.
 
-## Proponowane encje
+## Artefakty
+- [erd.md](erd.md) — ERD, relacje, kardynalności i mapowanie klas na tabele.
+- [schemat.md](schemat.md) — kolumny, typy, PK/FK, NULL, CHECK, indeksy i przykładowy DDL.
+- [dfd.md](dfd.md) — DFD poziomu 0 i 1 oraz magazyny danych.
+- [polityka-danych.md](polityka-danych.md) — kategorie danych, cele, retencja, dostęp, backup, audyt i anonimizacja.
 
-| Encja | Główne pola | Kluczowe ograniczenia |
-|---|---|---|
-| users | id, name, email, password_hash lub external_id, is_active | konto ma identyfikator; dane uwierzytelniania nie mogą być przechowywane jawnie |
-| roles | id, code, name | kod roli jest unikatowy |
-| user_roles | user_id, role_id | w v1 proponowana jedna podstawowa rola na konto (BR-09) |
-| consultation_slots | id, lecturer_id, starts_at, ends_at, capacity, status, location | starts_at < ends_at; capacity >= 1; lecturer_id wskazuje wykładowcę |
-| bookings | id, slot_id, student_id, created_at, status | aktywnych zapisów nie może być więcej niż capacity; brak duplikatu aktywnego zapisu |
+## Główne decyzje modelu
+1. Role Student / Wykładowca / Administrator są wartościami `app_user.primary_role`; w v1 każde konto ma jedną podstawową rolę (BR-09).
+2. `booking` jest klasą asocjacyjną Konto–Termin.
+3. Wolne miejsca są wyliczane z `capacity` minus liczba aktywnych zapisów; nie są osobnym źródłem prawdy.
+4. CR-01 odwzorowano przez status odwołania, powiadomienia aplikacyjne, `booking.priority_until` i opcjonalne `booking.priority_slot_id`.
+5. Q-15 i Q-16 pozostają otwarte; model nie rozstrzyga samodzielnie wyboru terminu priorytetowego ani obowiązkowości powodu.
+6. Retencja anulowanych zapisów pozostaje otwartą kwestią Q-11.
 
-## Relacje
-
-- users 1:N consultation_slots jako właściciel terminów (wykładowca).
-- users 1:N bookings jako student.
-- consultation_slots 1:N bookings.
-- users N:M roles przez user_roles; wstępne BR-09 ogranicza konto do jednej roli podstawowej.
-
-## Krytyczne ograniczenia integralności
-
-1. Rezerwacja musi sprawdzić dostępność i utworzyć zapis w jednej transakcji.
-2. Nie wolno polegać wyłącznie na wcześniejszym odczycie listy wolnych terminów.
-3. Należy zabezpieczyć operację przed równoczesnym przekroczeniem limitu (FR-08 / NFR-05).
-4. Należy uniemożliwić duplikat aktywnego zapisu (FR-09).
-5. Zmiana statusu zapisu powinna być atomowa z aktualizacją widoku dostępności.
-
-## Otwarte decyzje
-
-Silnik bazy i sposób blokowania / izolacji transakcji nie zostały wybrane. Retencja anulowanych zapisów pozostaje pytaniem Q-11. Należy zdecydować, czy utrwalać pełną historię statusów, a także doprecyzować zasady przechowywania danych osobowych i uprawnienia administratora.
+## Źródła
+[Wymagania](../03-wymagania.md) · [Model dziedzinowy](../07-model-dziedzinowy/klasy.md) · [Operacje](../07-model-dziedzinowy/operacje.md) · [Macierz śledzenia](../macierz-sledzenia.md) · [Otwarte kwestie](../12-otwarte-kwestie.md)

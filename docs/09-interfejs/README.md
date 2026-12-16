@@ -1,43 +1,18 @@
-# Projekt interfejsu SKW — opis widoków
+# Interfejs SKW — mapa, przepływy i prototyp
 
-**Status:** zakres ekranów i przepływów; makiety graficzne do przygotowania w narzędziu wybranym przez zespół. Nie przedstawia gotowego prototypu.
+**Status:** projekt koncepcyjny do review; prototyp jest demonstracją scenariuszy, nie implementacją backendu.
 
-## Student
+## Artefakty
+- [ekrany-kandydaci.md](ekrany-kandydaci.md) — kandydaci na ekrany wyprowadzeni z PU i kroków System.\n- [ekrany/README.md](ekrany/README.md) — status kart ekranów i plików źródłowych.
+- [mapa-ekranow.md](mapa-ekranow.md) — nawigacja i dostępność według ról.
+- [przeplywy.md](przeplywy.md) — przepływy S1–S3 wraz z alternatywami i błędami.
+- [test-uzytecznosci-plan.md](test-uzytecznosci-plan.md) — pięć zadań w języku użytkownika i kryteria sukcesu.
+- [ekrany/](ekrany/) — karty ekranów oraz edytowalne źródła diagrams.net i eksporty SVG.
+- [prototyp/index.html](prototyp/index.html) — lokalny prototyp bez backendu.
+- [szkice/README.md](szkice/README.md) — miejsce na rzeczywiste zdjęcia szkiców wykonanych przez zespół.
 
-1. Logowanie.
-2. Lista dostępnych konsultacji z filtrem wykładowcy i daty.
-3. Szczegóły terminu i liczba wolnych miejsc.
-4. Potwierdzenie zapisu lub komunikat o odmowie.
-5. Lista własnych zapisów i anulowanie zapisu.
+## Scenariusze prototypu
+S1: student wyszukuje konsultację i próbuje się zapisać; prototyp pokazuje sukces albo odmowę z powodu zajęcia ostatniego miejsca. S2: student anuluje własny zapis. S3: wykładowca odwołuje termin, a student widzi zmianę statusu i powiadomienie w aplikacji. Dane demonstracyjne są fikcyjne.
 
-## Wykładowca
-
-1. Logowanie.
-2. Lista własnych terminów.
-3. Formularz utworzenia / edycji terminu.
-4. Lista zapisanych studentów dla własnego terminu.
-5. Potwierdzenie anulowania terminu i informacja o zmianie statusów zapisów.
-
-## Administrator
-
-1. Logowanie.
-2. Lista kont.
-3. Aktywacja / dezaktywacja konta.
-4. Przypisanie podstawowej roli.
-
-## Zasady UI wynikające z wymagań
-
-- Pokazywać status terminu i liczbę wolnych miejsc przed rozpoczęciem rezerwacji.
-- Nie oznaczać zapisu jako potwierdzonego przed odpowiedzią serwera i trwałym zapisem danych (FR-17).
-- Przy braku miejsca wyświetlić komunikat, że inny użytkownik mógł zająć ostatnie miejsce.
-- Oddzielić anulowanie zapisu przez studenta od anulowania całego terminu przez wykładowcę.
-- Ukrywać funkcje niedostępne dla danej roli i dodatkowo egzekwować uprawnienia po stronie serwera.
-- Podstawowe widoki zachować czytelne przy szerokościach 360, 768 i 1366 px (NFR-08).
-
-## Kryteria do makiet
-
-Każda makieta ma wskazaną rolę i cel. Dla odpowiednich ekranów należy przygotować stany: domyślny, ładowanie, brak danych, błąd i sukces. Komunikaty nie mogą sugerować powodzenia, jeżeli system odrzucił operację. Lista zapisów nie może być widoczna studentom ani wykładowcom niebędącym właścicielem terminu.
-
-## Do wykonania
-
-Makiety niskiej szczegółowości dla przepływów US-02, US-03, US-04 i US-05; następnie prototyp kluczowego przepływu zapisu. Miejsce/formę konsultacji doprecyzować po Q-07 i Q-13.
+## Narzędzie i dostępność
+Pliki źródłowe wireframe’ów są zapisane w formacie diagrams.net. Zespół powinien zatwierdzić, czy to narzędzie zastępuje proponowany Penpot, czy makiety zostaną odtworzone w wspólnym projekcie Penpot. Do sprawdzenia pozostają WCAG 2.1 AA, kontrast, fokus, kolejność Tab, etykiety i responsywność 360/768/1366 px.
