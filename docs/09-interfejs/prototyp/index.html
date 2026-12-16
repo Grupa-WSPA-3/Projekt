@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="pl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SKW — prototyp demonstracyjny</title>
+<style>
+body{font:16px system-ui,sans-serif;max-width:900px;margin:2rem auto;padding:0 1rem;color:#172033;background:#f5f7fb}
+main{background:white;border:1px solid #dce2ed;border-radius:14px;padding:1.5rem}
+nav{display:flex;gap:.5rem;flex-wrap:wrap;margin-bottom:1rem}
+button{padding:.65rem 1rem;border:1px solid #9aa8bd;border-radius:8px;background:#fff;cursor:pointer}
+button:focus{outline:3px solid #8ab4f8}button.primary{background:#1d3557;color:white}
+.panel{padding:1rem;border:1px solid #dce2ed;border-radius:10px;margin-top:1rem}
+.status{padding:.75rem;background:#eef4ff;border-radius:8px;margin-top:1rem}
+</style></head>
+<body><main>
+<h1>SKW — prototyp demonstracyjny</h1>
+<p>Prototyp lokalny oparty na danych fikcyjnych. Nie łączy się z backendem ani bazą danych.</p>
+<nav><button data-view="s1">S1 — zapis</button><button data-view="s2">S2 — anulowanie</button><button data-view="s3">S3 — odwołanie</button></nav>
+<section id="view" class="panel" aria-live="polite"></section>
+<div id="status" class="status">Wybierz scenariusz.</div>
+</main>
+<script>
+const view=document.querySelector('#view'),status=document.querySelector('#status');
+const scenarios={
+s1:{title:'Zapis na konsultację',body:'Konsultacja: dr Nowak · 18.12.2026 · 10:00 · wolne miejsca: 1',actions:[['Potwierdź zapis',()=>{status.textContent='Zapis demonstracyjny został potwierdzony.'}],['Symuluj brak miejsca',()=>{status.textContent='Nie udało się zapisać — ostatnie miejsce zostało zajęte. Odśwież listę terminów.'}]]},
+s2:{title:'Moje zapisy',body:'Aktywny zapis: dr Nowak · 18.12.2026 · 10:00',actions:[['Anuluj zapis',()=>{status.textContent='Status demonstracyjny zmieniono na Anulowany przez studenta.'}]]},
+s3:{title:'Odwołanie terminu',body:'Wykładowca wybiera własny termin i potwierdza odwołanie. Student otrzymuje powiadomienie w skrzynce aplikacji.',actions:[['Odwołaj termin',()=>{status.textContent='Termin demonstracyjnie odwołany. Powiązany zapis zmienił status; powiadomienie pojawiło się w UI-08.'}]]}
+};
+function show(key){const s=scenarios[key];view.replaceChildren();const h=document.createElement('h2');h.textContent=s.title;const p=document.createElement('p');p.textContent=s.body;view.append(h,p);s.actions.forEach(([label,fn])=>{const b=document.createElement('button');b.className='primary';b.textContent=label;b.onclick=fn;view.append(b)});status.textContent='Scenariusz demonstracyjny — brak połączenia z backendem.'}
+document.querySelectorAll('nav button').forEach(b=>b.addEventListener('click',()=>show(b.dataset.view)));show('s1');
+</script></body></html>
